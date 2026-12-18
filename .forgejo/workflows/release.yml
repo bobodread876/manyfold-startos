@@ -1,0 +1,9 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*']
+permissions:
+  contents: read
+jobs:
+  check-atoll-build:
+    uses: https://github.com/Start9Labs/start-technologies/.forgejo/workflows/build.yml@master

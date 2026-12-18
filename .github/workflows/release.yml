@@ -1,0 +1,9 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*']
+permissions:
+  contents: read
+jobs:
+  check-atoll-build:
+    uses: Start9Labs/start-technologies/.github/workflows/build.yml@master
