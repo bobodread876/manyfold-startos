@@ -1,0 +1,19 @@
+set -eu -o pipefail
+cd /tmp/run/rh7
+test -e ../ports/lib/libz.a
+test -e ../draco-build/libdraco.a
+test ! -d lib/opennurbs/zlib
+cp -R ../draco-src lib/draco
+cp ../draco-build/draco/draco_features.h lib/draco/src/draco/draco_features.h
+mkdir -p build/javascript/draco_wasm
+cp ../draco-build/libdraco.a build/javascript/draco_wasm/
+sed -i -e 's/ -DZ_PREFIX//' -e '/^file(GLOB zlib_SRC/d' -e '/^project(rhino3dm)/a include_directories(/tmp/run/ports/include)' -e 's|/draco_wasm/libdraco.a)|/draco_wasm/libdraco.a /tmp/run/ports/lib/libz.a)|' CMakeLists.txt
+sed -i '/^#define Z_PREFIX/d;s|#include "./zlib/zlib.h"|#include <zlib.h>|' lib/opennurbs/opennurbs_zlib.h
+sed -i "/add_subdirectory(lib\/draco)/d" CMakeLists.txt
+sed -i 's/tuple.set(index, value);/tuple.set(index, emscripten::val(value, emscripten::allow_raw_pointers()));/' bindings/bindings.h
+sed -i 's/d.set(key, emscripten::val(value));/d.set(key, emscripten::val(value, emscripten::allow_raw_pointers()));/' bindings/bnd_object.cpp
+sed -i -E 's/\bz_(Bytef|inflate|deflate)\b/\1/g' lib/opennurbs/opennurbs_{compress,zlib}.cpp
+mv lib/opennurbs/opennurbs_zlib_memory.cpp lib/opennurbs/opennurbs_zlib_memory.cpp.omitted
+emcmake cmake -S . -B build7 -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=-DNDEBUG -DCMAKE_EXE_LINKER_FLAGS="-sINCOMING_MODULE_JS_API=wasmBinary,onRuntimeInitialized,locateFile"
+cmake --build build7 -j5
+cd build7;sha256sum rhino3dm.js rhino3dm.wasm

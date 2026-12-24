@@ -1,0 +1,242 @@
+{
+  "@hotwired/stimulus/3.2.2": {
+    "integrity": "sha512-eGeIqNOQpXoPAIP7tC1+1Yc1yl1xnwYqg+3mzqxyrbE5pg5YFBZcA6YoTiByJB6DKAEsiWtl6tjTJS4IYtbB7A==",
+    "license": "MIT",
+    "sha256": "4e42ca7b9348c2ff172f351f035792f0f91a8d29195632a45d5d8ed45d45413b",
+    "source": "https://registry.npmjs.org/@hotwired/stimulus/-/stimulus-3.2.2.tgz"
+  },
+  "@hotwired/turbo/8.0.23": {
+    "integrity": "sha512-GZ7cijxEZ6Ig71u7rD6LHaRv/wcE/hNsc+nEfiWOkLNqUgLOwo5MNGWOy5ZV9ZUDSiQx1no7YxjTNnT4O6//cQ==",
+    "license": "MIT",
+    "sha256": "dfd8a76b28885c010564d828cb21c63f82aeb68b1cd00006152f26c73cae6daa",
+    "source": "https://registry.npmjs.org/@hotwired/turbo/-/turbo-8.0.23.tgz"
+  },
+  "@tracespace/parser/5.0.0-next.0": {
+    "integrity": "sha512-4auyyBTLGRbHXHClr5Gqbv/UNXR8KwMa59XTUtQojPIvX3SVapRQYfbJb1bNqMtpOoeLDVZjFF6h0WgL0ZFrjQ==",
+    "license": "MIT",
+    "sha256": "35cd6a43a6ad70331e4df07837e0138e418e4cd7e16d700701621a9b703ec1af",
+    "source": "https://registry.npmjs.org/@tracespace/parser/-/parser-5.0.0-next.0.tgz"
+  },
+  "@tweenjs/tween.js/16.11.0": {
+    "integrity": "sha512-EMLEDroWwDdZKHTL7/e2grw0KrQkxVOeRB9/MhFcr9TJCABI91Nf41/TObsXWaobR649j1DROpUqdhoU9aNAFQ==",
+    "license": "MIT",
+    "sha256": "19906fa80512102f6c42a32d02731a895774b9e71cea4ddf99fcb90d9e11c6e1",
+    "source": "https://registry.npmjs.org/@tweenjs/tween.js/-/tween.js-16.11.0.tgz"
+  },
+  "assert/1.5.0": {
+    "integrity": "sha512-EDsgawzwoun2CZkCgtxJbv392v4nbk9XDD06zI+kQYoBM/3RBWLlEyJARDOmhAAosBjWACEkKL6S+lIZtcAubA==",
+    "license": "MIT",
+    "sha256": "b9e6ce4d39df7ddc7c93b366a7c0c63378447a397acc532ed6b18baf78586742",
+    "source": "https://registry.npmjs.org/assert/-/assert-1.5.0.tgz"
+  },
+  "base64-js/1.3.1": {
+    "integrity": "sha512-mLQ4i2QO1ytvGWFWmcngKO//JXAQueZvwEKtjgQFM4jIK0kU+ytMfplL8j+n5mspOfjHwoAg+9yhb7BwAHm36g==",
+    "license": "MIT",
+    "sha256": "e07a87b3d76297252f6284c37fc2c16929a80c17886740ba2093251b82e40368",
+    "source": "https://registry.npmjs.org/base64-js/-/base64-js-1.3.1.tgz"
+  },
+  "browserify-zlib/0.2.0": {
+    "integrity": "sha512-Z942RysHXmJrhqk88FmKBVq/v5tqmSkDz7p54G/MGyjMnCFFnC79XWNbg+Vta8W6Wb2qtSZTSxIGkJrRpCFEiA==",
+    "license": "MIT",
+    "sha256": "f6c4d0f3881e160ba83900fa38cfa22aec5073ee5d44950842495a1bb8bda36e",
+    "source": "https://registry.npmjs.org/browserify-zlib/-/browserify-zlib-0.2.0.tgz"
+  },
+  "buffer/5.2.1": {
+    "integrity": "sha512-c+Ko0loDaFfuPWiL02ls9Xd3GO3cPVmUobQ6t3rXNUk304u6hGq+8N/kFi+QEIKhzK3uwolVhLzszmfLmMLnqg==",
+    "license": "MIT",
+    "sha256": "f4e32d23041abf7f4f5cfd7ce2db17d772763237cad2bddc4e556793e19b0a3e",
+    "source": "https://registry.npmjs.org/buffer/-/buffer-5.2.1.tgz"
+  },
+  "chart.js/3.9.1": {
+    "integrity": "sha512-Ro2JbLmvg83gXF5F4sniaQ+lTbSv18E+TIf2cOeiH1Iqd2PGFOtem+DUufMZsCJwFE7ywPOpfXFBwRTGq7dh6w==",
+    "license": "MIT",
+    "sha256": "111e0751796f087a51e94dfed910ccfb1278fd30e584a6e48514dba9ae7e72c6",
+    "source": "https://registry.npmjs.org/chart.js/-/chart.js-3.9.1.tgz"
+  },
+  "chartjs-adapter-date-fns/3.0.0": {
+    "integrity": "sha512-Rs3iEB3Q5pJ973J93OBTpnP7qoGwvq3nUnoMdtxO+9aoJof7UFcRbWcIDteXuYd1fgAvct/32T9qaLyLuZVwCg==",
+    "license": "MIT",
+    "sha256": "53e583bed13f12d3fd59885debfff58f677031f95720632a046e925304dba498",
+    "source": "https://registry.npmjs.org/chartjs-adapter-date-fns/-/chartjs-adapter-date-fns-3.0.0.tgz"
+  },
+  "chartjs-plugin-annotation/2.0.0": {
+    "integrity": "sha512-Gd8X+uaWuD63qHSf4R9SvFIdHbxmP1RBsKfdlQt7oFgsyDYjqP2y0WrbEs1UoE7OXJDm8lfZes2tQQNhEL/EZw==",
+    "license": "MIT",
+    "sha256": "2909eb68e2831469b119c4c94f493fd12a11eaeb02e5d606714a442197a24e86",
+    "source": "https://registry.npmjs.org/chartjs-plugin-annotation/-/chartjs-plugin-annotation-2.0.0.tgz"
+  },
+  "core-util-is/1.0.2": {
+    "integrity": "sha512-3lqz5YjWTYnW6dlDa5TLaTCcShfar1e40rmcJVwCBJC6mWlFuj0eCHIElmG1g5kyuJ/GD+8Wn4FFCcz4gJPfaQ==",
+    "license": "MIT",
+    "sha256": "a4a44dab6579ede3e06ade58d26f8fd642eae09153fd59c608fcb7951a499398",
+    "source": "https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.2.tgz"
+  },
+  "date-fns/2.19.0": {
+    "integrity": "sha512-X3bf2iTPgCAQp9wvjOQytnf5vO5rESYRXlPIVcgSbtT5OTScPcsf9eZU+B/YIkKAtYr5WeCii58BgATrNitlWg==",
+    "license": "MIT",
+    "sha256": "564a3a8c1001dd05d0aaf8046150301f6cf9f31512718bf5bf55a085bec2be41",
+    "source": "https://registry.npmjs.org/date-fns/-/date-fns-2.19.0.tgz"
+  },
+  "dompurify/3.5.1": {
+    "integrity": "sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==",
+    "license": "(MPL-2.0 OR Apache-2.0)",
+    "sha256": "a13c474a366d6541480de303d81602ee7c5c2f1f4f343e8ccb0cc004a4e9e7ca",
+    "source": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz"
+  },
+  "earcut/3.0.2": {
+    "integrity": "sha512-X7hshQbLyMJ/3RPhyObLARM2sNxxmRALLKx1+NVFFnQ9gKzmCrxm9+uLIAdBcvc8FNLpctqlQ2V6AE92Ol9UDQ==",
+    "license": "ISC",
+    "sha256": "546b92493d021b05b5c3832edbae292ad3686848a3f434697b6338d4d74c8253",
+    "source": "https://registry.npmjs.org/earcut/-/earcut-3.0.2.tgz"
+  },
+  "events/2.1.0": {
+    "integrity": "sha512-3Zmiobend8P9DjmKAty0Era4jV8oJ0yGYe2nJJAxgymF9+N8F2m0hhZiMoWtcfepExzNKZumFU3ksdQbInGWCg==",
+    "license": "MIT",
+    "sha256": "513bd5d61e7c1562e825603eff86154b6b59a33051e3f69d30488f9ab5b88b93",
+    "source": "https://registry.npmjs.org/events/-/events-2.1.0.tgz"
+  },
+  "fflate/0.8.3": {
+    "integrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==",
+    "license": "MIT",
+    "sha256": "38c2cd824402407b43153c782274aec2ea83ea688e4aa0b743c5f2c305857d92",
+    "source": "https://registry.npmjs.org/fflate/-/fflate-0.8.3.tgz"
+  },
+  "ieee754/1.1.13": {
+    "integrity": "sha512-4vf7I2LYV/HaWerSo3XmlMkp5eZ83i+/CDluXi/IGTs/O1sejBNhTtnxzmRZfvOUqj7lZjqHkeTvpgSFDlWZTg==",
+    "license": "BSD-3-Clause",
+    "sha256": "603e6b4c40da1551bbaabe8aa8a4b35f62f132b0b60e99906a59f0ad04d47ae2",
+    "source": "https://registry.npmjs.org/ieee754/-/ieee754-1.1.13.tgz"
+  },
+  "inherits/2.0.3": {
+    "integrity": "sha512-x00IRNXNy63jwGkJmzPigoySHbaqpNuzKbBOmzK+g2OdZpQ9w+sxCN+VSB3ja7IAge2OP2qpfxTjeNcyjmW1uw==",
+    "license": "ISC",
+    "sha256": "7f5f58e9b54e87e264786e7e84d9e078aaf68c1003de9fa68945101e02356cdf",
+    "source": "https://registry.npmjs.org/inherits/-/inherits-2.0.3.tgz"
+  },
+  "inherits/2.0.4": {
+    "integrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==",
+    "license": "ISC",
+    "sha256": "d94dbc6c1bb3c5ac0fb12a73ade187108fc60de273a1b754f55044eb5e24afaf",
+    "source": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz"
+  },
+  "is-buffer/1.1.6": {
+    "integrity": "sha512-NcdALwpXkTm5Zvvbk7owOUSvVvBKDgKP5/ewfXEznmQFfs4ZRmanOeKBTjRVjka3QFoN6XJ+9F3USqfHqTaU5w==",
+    "license": "MIT",
+    "sha256": "3d1ad8c0a086873150d3dc69e6c6e628a3729e04e954f90ba6c0f7407272880e",
+    "source": "https://registry.npmjs.org/is-buffer/-/is-buffer-1.1.6.tgz"
+  },
+  "isarray/1.0.0": {
+    "integrity": "sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ==",
+    "license": "MIT",
+    "sha256": "e23c76f14f5222e07e39d89858b61e8e33f96956de9e0df3659cbdf8db950c87",
+    "source": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz"
+  },
+  "moo/0.5.1": {
+    "integrity": "sha512-I1mnb5xn4fO80BH9BLcF0yLypy2UKl+Cb01Fu0hJRkJjlCRtxZMWkTdAtDd5ZqCOxtCkhmRwyI57vWT+1iZ67w==",
+    "license": "BSD-3-Clause",
+    "sha256": "9d8d345f2fcca182b39b97549c7ed836488127dd81cc2f6d9ca0010543ac76ee",
+    "source": "https://registry.npmjs.org/moo/-/moo-0.5.1.tgz"
+  },
+  "object-assign/4.1.1": {
+    "integrity": "sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==",
+    "license": "MIT",
+    "sha256": "782d726a263ba7b26cced612af97b80035516df4b0cd788524e7b2cebc4e29ed",
+    "source": "https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz"
+  },
+  "pako/1.0.11": {
+    "integrity": "sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==",
+    "license": "(MIT AND Zlib)",
+    "sha256": "0d4028dc0352a740c30cbfd772917f2744986d42bfa0b06ec7642bffe7ad3941",
+    "source": "https://registry.npmjs.org/pako/-/pako-1.0.11.tgz"
+  },
+  "pngjs/5.0.0": {
+    "integrity": "sha512-40QW5YalBNfQo5yRYmiw7Yz6TKKVr3h6970B2YE+3fQpsWcrbj1PzJgxeJ19DRQjhMbKPIuMY8rFaXc8moolVw==",
+    "license": "MIT",
+    "sha256": "4d960bbbe078022d7a36822e2874f884c7410ead111f3603d69d70fc7af36f20",
+    "source": "https://registry.npmjs.org/pngjs/-/pngjs-5.0.0.tgz"
+  },
+  "process-nextick-args/2.0.1": {
+    "integrity": "sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==",
+    "license": "MIT",
+    "sha256": "425bf8c725d23bc5ac76bcedd10d9cdbbd6354c7273dd7def44417cfbca8889b",
+    "source": "https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz"
+  },
+  "process/0.11.10": {
+    "integrity": "sha512-cdGef/drWFoydD1JsMzuFf8100nZl+GT+yacc2bEced5f9Rjk4z+WtFUTBu9PhOi9j/jfmBPu0mMEY4wIdAF8A==",
+    "license": "MIT",
+    "sha256": "7c10569b3c9cb056152ad630d40f9f4fcc321a0013c2bb8384f036aaa674e6bb",
+    "source": "https://registry.npmjs.org/process/-/process-0.11.10.tgz"
+  },
+  "readable-stream/2.3.7": {
+    "integrity": "sha512-Ebho8K4jIbHAxnuxi7o42OrZgF/ZTNcsZj6nRKyUmkhLFq8CHItp/fy6hQZuZmP/n3yZ9VBUbp4zz/mX8hmYPw==",
+    "license": "MIT",
+    "sha256": "09a07ecf7aa5dce26bad942925abb75fcb85e058f90e42a6329102374d3477c7",
+    "source": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.7.tgz"
+  },
+  "safe-buffer/5.1.2": {
+    "integrity": "sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==",
+    "license": "MIT",
+    "sha256": "e09206c60fccafb952c854af7629cbb031a98d6da2e143fb3aa3c8a48402aa22",
+    "source": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz"
+  },
+  "spark-md5/3.0.2": {
+    "integrity": "sha512-wcFzz9cDfbuqe0FZzfi2or1sgyIrsDwmPwfZC4hiNidPdPINjeUwNfv5kldczoEAcjl9Y1L3SM7Uz2PUEQzxQw==",
+    "license": "(WTFPL OR MIT)",
+    "sha256": "a9934737094fc9479f73e9fbe651b1f93da7d1af8f0f126dee028d62b92ae360",
+    "source": "https://registry.npmjs.org/spark-md5/-/spark-md5-3.0.2.tgz"
+  },
+  "stream-browserify/2.0.2": {
+    "integrity": "sha512-nX6hmklHs/gr2FuxYDltq8fJA1GDlxKQCz8O/IM4atRqBH8OORmBNgfvW5gG10GT/qQ9u0CzIvr2X5Pkt6ntqg==",
+    "license": "MIT",
+    "sha256": "1b977256eef691f7a8602397e9d88b6883baf72ed45d54391b1dd6d4ed921467",
+    "source": "https://registry.npmjs.org/stream-browserify/-/stream-browserify-2.0.2.tgz"
+  },
+  "string_decoder/1.1.1": {
+    "integrity": "sha512-n/ShnvDi6FHbbVfviro+WojiFzv+s8MPMHBczVePfUpDJLwoLT0ht1l4YwBCbi8pJAveEEdnkHyPyTP/mzRfwg==",
+    "license": "MIT",
+    "sha256": "af8262434508fa8292407f7fef4690d19eabb73387ca230b41f2a1155216963a",
+    "source": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz"
+  },
+  "three-mesh-bvh/0.7.6": {
+    "integrity": "sha512-rCjsnxEqR9r1/C/lCqzGLS67NDty/S/eT6rAJfDvsanrIctTWdNoR4ZOGWewCB13h1QkVo2BpmC0wakj1+0m8A==",
+    "license": "MIT",
+    "sha256": "669010467d067417c42a09a2474556fee8ae3e17d99f36c87cfd5c8a03420e43",
+    "source": "https://registry.npmjs.org/three-mesh-bvh/-/three-mesh-bvh-0.7.6.tgz"
+  },
+  "three/0.182.0": {
+    "integrity": "sha512-GbHabT+Irv+ihI1/f5kIIsZ+Ef9Sl5A1Y7imvS5RQjWgtTPfPnZ43JmlYI7NtCRDK9zir20lQpfg8/9Yd02OvQ==",
+    "license": "MIT",
+    "sha256": "c3647e658e5a98b9aba0b16807e04bb5b8b163a4cc9b65e1e8e04cd6f211c650",
+    "source": "https://registry.npmjs.org/three/-/three-0.182.0.tgz"
+  },
+  "timers-browserify/1.4.2": {
+    "integrity": "sha512-PIxwAupJZiYU4JmVZYwXp9FKsHMXb5h0ZEFyuXTAn8WLHOlcij+FEcbrvDsom1o5dr1YggEtFbECvGCW2sT53Q==",
+    "license": null,
+    "sha256": "36262102bd53e991450aaec4ae8e897e1d03a6bb4b55325be7c70324b8cd835e",
+    "source": "https://registry.npmjs.org/timers-browserify/-/timers-browserify-1.4.2.tgz"
+  },
+  "trix/2.1.20": {
+    "integrity": "sha512-0eMlrJeXyyTYODf1ObkJDr0Rk1SXKDbjvGWos8SGblKylUhuQy5j3hF8is01tBBkAag5lHtMai2juwqL4DdaIQ==",
+    "license": "MIT",
+    "sha256": "1a05dc36a6dbedc2d5633d875d947c65b691609ee3034c0ac146546642b3086d",
+    "source": "https://registry.npmjs.org/trix/-/trix-2.1.20.tgz"
+  },
+  "util-deprecate/1.0.2": {
+    "integrity": "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==",
+    "license": "MIT",
+    "sha256": "79a1de983c1b393180c47456d6b73caab278a00ea6e37d5c6675f2dcdec2a3e5",
+    "source": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz"
+  },
+  "util/0.10.3": {
+    "integrity": "sha512-5KiHfsmkqacuKjkRkdV7SsfDJ2EGiPsK92s2MhNSY0craxjTdKTtqKsJaCWp4LW33ZZ0OPUv1WO/TFvNQRiQxQ==",
+    "license": "MIT",
+    "sha256": "88033ac0a981b3c3919d7bf21e9808d0a2903c331688e4122bdd32eeea3dd6d0",
+    "source": "https://registry.npmjs.org/util/-/util-0.10.3.tgz"
+  },
+  "util/0.10.4": {
+    "integrity": "sha512-0Pm9hTQ3se5ll1XihRic3FDIku70C+iHUdT/W926rSgHV5QgXsYbKZN8MSC3tJtSkhuROzvsQjAaFENRXr+19A==",
+    "license": "MIT",
+    "sha256": "399866c6c4a9be203246125c03ceaf6edc70eb3880971c0d62fb4c4eb3467a03",
+    "source": "https://registry.npmjs.org/util/-/util-0.10.4.tgz"
+  }
+}

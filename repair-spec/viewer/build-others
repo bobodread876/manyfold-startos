@@ -1,0 +1,21 @@
+set -euo pipefail
+export TZ=UTC LC_ALL=C SOURCE_DATE_EPOCH=1798070400
+p=/tmp/run/ports
+export CFLAGS=-fwasm-exceptions CXXFLAGS=-fwasm-exceptions
+opts=(-DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=/depends -DCMAKE_C_FLAGS_RELEASE="-Oz -DNDEBUG" -DCMAKE_CXX_FLAGS_RELEASE="-Oz -DNDEBUG" -DCMAKE_PREFIX_PATH="$p" -DCMAKE_FIND_ROOT_PATH="$p;$EMSDK/upstream/emscripten/cache/sysroot" -DFETCHCONTENT_FULLY_DISCONNECTED=ON)
+for d in "$@";do
+ case "$d" in
+ webp) emcmake cmake -S webp-src -B webp-build "${opts[@]}" -DWEBP_BUILD_ANIM_UTILS=OFF -DWEBP_BUILD_CWEBP=OFF -DWEBP_BUILD_DWEBP=OFF -DWEBP_BUILD_GIF2WEBP=OFF -DWEBP_BUILD_IMG2WEBP=OFF -DWEBP_BUILD_VWEBP=OFF -DWEBP_BUILD_WEBPINFO=OFF -DWEBP_BUILD_LIBWEBPMUX=OFF -DWEBP_BUILD_WEBPMUX=OFF -DWEBP_BUILD_EXTRAS=OFF ;;
+ draco) EMSCRIPTEN=/ emcmake cmake -S draco-src -B draco-build "${opts[@]}" -DDRACO_BACKWARDS_COMPATIBILITY=OFF -DDRACO_JS_GLUE=OFF ;;
+ assimp) args=();for ext in 3MF AMF COLLADA DXF FBX OFF X;do args+=("-DASSIMP_BUILD_${ext}_IMPORTER=ON");done
+ emcmake cmake -S assimp-src -B assimp-build "${opts[@]}" -DASSIMP_BUILD_ALL_IMPORTERS_BY_DEFAULT=OFF -DASSIMP_BUILD_ASSIMP_TOOLS=OFF -DASSIMP_BUILD_SAMPLES=OFF -DASSIMP_BUILD_TESTS=OFF -DASSIMP_BUILD_ZLIB=OFF -DZLIB_LIBRARY="$p/lib/libz.a" -DZLIB_INCLUDE_DIR="$p/include" -DASSIMP_NO_EXPORT=ON -DASSIMP_WARNINGS_AS_ERRORS=OFF "${args[@]}" ;;
+ ifc) args=();for lib in fastfloat tinynurbs tinycpptest glm earcut cdt spdlog stduuid;do args+=("-DFETCHCONTENT_SOURCE_DIR_${lib^^}=$PWD/ifc-$lib");done
+ emcmake cmake -S ifc-src/src/cpp -B ifc-build "${opts[@]}" "${args[@]}" ;;
+ *) exit 1;;
+ esac
+ if [ "$d" = ifc ];then
+  cmake --build ifc-build --parallel 2 --target web-ifc-library
+  cmake --install ifc-build
+ else cmake --build "$d-build" --parallel 2 --target install;fi
+ echo "PASS $d"
+done

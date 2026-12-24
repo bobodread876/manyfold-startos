@@ -1,0 +1,26 @@
+set -eu
+cd /tmp
+p=/ncstage/usr
+gcc -Werror -I$p/include /p/qa.c -L$p/lib -lnetcdf -ldl -o /tmp/qa
+export LD_LIBRARY_PATH=$p/lib
+./qa
+for lib in /usr/lib/libnetcdf.so.22 $p/lib/libnetcdf.so.22;do
+ readelf -d "$lib"|grep SONAME
+ nm -D --defined-only "$lib"|awk '{print $NF}'|LC_ALL=C sort -u >"$(echo "$lib"|cut -d/ -f2).symbols"
+done
+LC_ALL=C comm -23 usr.symbols ncstage.symbols >gone
+wc -l gone
+head -5 gone
+test ! -s gone || {
+ for lib in /usr/lib/libvtk*.so.1;do
+   if readelf -d "$lib" |grep -q libnetcdf;then
+     echo "checking $lib"
+     nm -D -u "$lib"|awk '{print $NF}'|LC_ALL=C sort -u >needs
+     LC_ALL=C comm -12 gone needs >missing;test ! -s missing
+   fi
+ done
+}
+cp -L $p/lib/libnetcdf.so.22 /tmp/libnetcdf.so.22
+strip --strip-unneeded /tmp/libnetcdf.so.22
+LD_LIBRARY_PATH=/tmp ./qa
+sha256sum libnetcdf.so.22

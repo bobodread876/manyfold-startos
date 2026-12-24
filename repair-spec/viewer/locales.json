@@ -1,0 +1,110 @@
+{
+  "cs": {
+    "renderer": {
+      "errors": {
+        "load": "Chyba načítání"
+      },
+      "load": "Nahrát",
+      "processing": "Vzorkování splinů..."
+    }
+  },
+  "de": {
+    "renderer": {
+      "errors": {
+        "load": "Fehler beim Laden"
+      },
+      "load": "Laden",
+      "processing": "verarbeite Mesh"
+    }
+  },
+  "en": {
+    "renderer": {
+      "errors": {
+        "load": "Load Error"
+      },
+      "load": "Load",
+      "processing": "Reticulating splines..."
+    }
+  },
+  "es": {
+    "renderer": {
+      "errors": {
+        "load": "Error de carga"
+      },
+      "load": "Carga",
+      "processing": "Generando splines..."
+    }
+  },
+  "fr": {
+    "renderer": {
+      "errors": {
+        "load": "Erreur de chargement"
+      },
+      "load": "Chargement",
+      "processing": "Réticulation des splines..."
+    }
+  },
+  "ja": {
+    "renderer": {
+      "errors": {
+        "load": null
+      },
+      "load": null,
+      "processing": "スプラインを網状にしています"
+    }
+  },
+  "lt": {
+    "renderer": {
+      "errors": {
+        "load": "Load Error"
+      },
+      "load": "Load",
+      "processing": "Reticulating splines..."
+    }
+  },
+  "nl": {
+    "renderer": {
+      "errors": {
+        "load": "Laadfout"
+      },
+      "load": "Laden",
+      "processing": "Splines herberekenen..."
+    }
+  },
+  "pl": {
+    "renderer": {
+      "errors": {
+        "load": "Błąd wczytywania"
+      },
+      "load": "Wczytywanie",
+      "processing": "Procesowanie siatki"
+    }
+  },
+  "pt": {
+    "renderer": {
+      "errors": {
+        "load": "Load Error"
+      },
+      "load": "Load",
+      "processing": "Reticulating splines..."
+    }
+  },
+  "ru": {
+    "renderer": {
+      "errors": {
+        "load": "Load Error"
+      },
+      "load": "Load",
+      "processing": "Reticulating splines..."
+    }
+  },
+  "zh-CN": {
+    "renderer": {
+      "errors": {
+        "load": "加载错误"
+      },
+      "load": "加载",
+      "processing": "加载中..."
+    }
+  }
+}

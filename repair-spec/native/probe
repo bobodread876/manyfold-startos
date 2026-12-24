@@ -1,0 +1,17 @@
+set -eu
+cd /tmp
+mkdir lib;cp /payload/* lib/
+ln -s libhdf5.so.320.3.1 lib/libhdf5.so.320
+ln -s libhdf5_hl.so.320.0.5 lib/libhdf5_hl.so.320
+ln -s libvtkIOHDF-9.5.so.9.5 lib/libvtkIOHDF-9.5.so.1
+ln -s libAlembic.so.1.8.11 lib/libAlembic.so.1.8
+export LD_LIBRARY_PATH=/tmp/lib
+gcc -Werror -I/ncstage/usr/include /qa/qa.c -L/tmp/lib -l:libnetcdf.so.22 -ldl -o /tmp/nc-qa
+g++ -std=c++17 -I/al-out/usr/include -I/usr/include/Imath -I/opt/next/include -I/usr/include/vtk-9.5 /qa/dataset.cc -o /tmp/mf-qa -L/tmp/lib -l:libAlembic.so.1.8 -l:libvtkIOHDF-9.5.so.1 -l:libhdf5.so.320 -l:libvtksys-9.5.so.1 -l:libvtkIOCore-9.5.so.1 -l:libvtkCommonExecutionModel-9.5.so.1 -l:libvtkCommonCore-9.5.so.1 -l:libvtkCommonDataModel-9.5.so.1
+ldd /tmp/mf-qa |grep -E 'libhdf5|libvtkIOHDF|libAlembic'
+./nc-qa
+./mf-qa
+f3d --list-readers >/tmp/formats
+cmp /baseline /tmp/formats
+echo 'PASS F3D formats unchanged'
+tar cf /tmp/probes.tar mf-qa nc-qa

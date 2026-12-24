@@ -1,0 +1,7 @@
+set -euo pipefail
+export TZ=UTC LC_ALL=C SOURCE_DATE_EPOCH=1798070400
+t=occt-src/adm/cmake/occt_defs_flags.cmake
+test "$(grep -Fxc '  add_definitions(-DOCC_CONVERT_SIGNALS)' "$t")" = 1
+sed -i '/^  add_definitions(-DOCC_CONVERT_SIGNALS)$/d' "$t"
+emcmake cmake -S occt-src -B occt-build -DCMAKE_CXX_FLAGS=-fwasm-exceptions -DCMAKE_C_FLAGS=-fwasm-exceptions -DCMAKE_CXX_FLAGS_RELEASE='-Oz -DNDEBUG' -DBUILD_USE_PCH=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/depends -DBUILD_ADDITIONAL_TOOLKITS='TKDESTEP;TKDEIGES;TKMesh;TKBinXCAF' -DBUILD_DOC_Overview=OFF -DBUILD_LIBRARY_TYPE=Static -DBUILD_MODULE_ApplicationFramework=OFF -DBUILD_MODULE_DETools=OFF -DBUILD_MODULE_DataExchange=OFF -DBUILD_MODULE_Draw=OFF -DBUILD_MODULE_FoundationClasses=OFF -DBUILD_MODULE_ModelingAlgorithms=OFF -DBUILD_MODULE_ModelingData=OFF -DBUILD_MODULE_Visualization=OFF -DINSTALL_DIR_BIN:PATH=bin -DUSE_FREETYPE=OFF
+cmake --build occt-build -j3 --target install

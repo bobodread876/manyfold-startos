@@ -1,0 +1,30 @@
+{
+  "aarch64": {
+    "installed": "3fb39c12ce57eb6207f1fe4159d3bf3d780677cb3b65dffde9684ec6ed879cca",
+    "libraries": {
+      "libAlembic.so.1.8.11": "70f280abc414dea6be7102a5ce12077fe056f2d5a039259ec06feacadbb5a076",
+      "libhdf5.so.320.3.1": "9c962d60e719f9bc9bc4ee75dec0e2307e77a2830d2558fc5bdcbc3637e7f5c0",
+      "libhdf5_hl.so.320.0.5": "242fd3f4f25f5221703cbb29be6906eefb228ef4998a0a3fa2930023c405ed9d",
+      "libnetcdf.settings": "9d902dade761d7669c74042c7566d1e52cbb547eaa5f90f201a73bf8f8f45389",
+      "libnetcdf.so.22": "3fb39c12ce57eb6207f1fe4159d3bf3d780677cb3b65dffde9684ec6ed879cca",
+      "libvtkIOHDF-9.5.so.9.5": "123e21bc6dedc29ccfd3955bf6d35f4f974907ae61c958754d4dd3c72d132591"
+    },
+    "original": "6c5b178a0a6d2360af297cf69aabbcd067f63f50cb29b20a9d3b4c99112eceda",
+    "replaced": "c3f9b18d162720f6a349d96ffa244653b89cfa2408929e287600c26af5f9e8ba",
+    "settings": "9d902dade761d7669c74042c7566d1e52cbb547eaa5f90f201a73bf8f8f45389"
+  },
+  "x86_64": {
+    "installed": "38d0e8fbebd233027fb28cec47868c55f21218986525c8ac9769e0b9efd42368",
+    "libraries": {
+      "libAlembic.so.1.8.11": "4e3a465acb60a74da7d3a3e753961036fbdd74941bbe6f61185a452676d032a1",
+      "libhdf5.so.320.3.1": "9c0ca1b56d67c4ea5775312f513d59712559b25aed2f7a02a297b09158f651ac",
+      "libhdf5_hl.so.320.0.5": "f47087f5473726cd0877459978626044cdc3afda326064515598a176b1b5bec3",
+      "libnetcdf.settings": "55c53fa66cd47d4b010f336cab06c07ce5e3cd1435905250e7d41a9ae92741b8",
+      "libnetcdf.so.22": "38d0e8fbebd233027fb28cec47868c55f21218986525c8ac9769e0b9efd42368",
+      "libvtkIOHDF-9.5.so.9.5": "af191e68752f7dc04ef0fd69cb3264ad8b79c63550efcf906bfbf933c9f78df3"
+    },
+    "original": "e96b4c5fa0dd955e3965aba556e6252f2471cc8011c708c3241ddef23e55105f",
+    "replaced": "87799c8c2bdba7297dbe2a4e6a3ce62904c16cf6e35fb9ee9f05c061357f25ce",
+    "settings": "55c53fa66cd47d4b010f336cab06c07ce5e3cd1435905250e7d41a9ae92741b8"
+  }
+}

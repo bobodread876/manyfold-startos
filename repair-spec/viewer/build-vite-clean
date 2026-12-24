@@ -1,0 +1,3 @@
+cd app
+NODE_ENV=production node node_modules/vite/bin/vite.js build --mode production --emptyOutDir
+find public/vite -name '*.wasm' -exec sha256sum {} +

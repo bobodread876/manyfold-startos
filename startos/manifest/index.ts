@@ -14,8 +14,7 @@ export const manifest = setupManifest({
   images: {
     manyfold: {
       source: {
-        dockerTag:
-          'ghcr.io/manyfold3d/manyfold-solo:0.155.0@sha256:5632a72ba7a65f9fb4ea33f040a32fbaaccf8ccf5e294d9088f084afc8a84139',
+        dockerBuild: {},
       },
       arch: ['x86_64', 'aarch64'],
     },

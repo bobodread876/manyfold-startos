@@ -1,0 +1,75 @@
+{
+  "name": "manyfold",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "typecheck": "bundle exec i18n export --config=./config/i18n-js.yml && tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@hotwired/stimulus": "^3.2.2",
+    "@hotwired/turbo-rails": "^8.0.23",
+    "@infinizhen/rpg-awesome-continued": "^1.0.6",
+    "@notus.sh/cocooned": "^3.0.1",
+    "@popperjs/core": "^2.11.8",
+    "@rails/ujs": "^7.1.600",
+    "@uppy/core": "^6.3.2",
+    "@uppy/dashboard": "^6.0.3",
+    "@uppy/form": "^6.0.0",
+    "@uppy/locales": "^5.3.2",
+    "@uppy/tus": "^6.0.1",
+    "altcha": "^3.9.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "bootswatch": "^5.3.8",
+    "comlink": "^4.4.2",
+    "driver.js": "^1.14.0",
+    "f3d": "^4.0.1",
+    "i18n-js": "^4.5.4",
+    "masonry-layout": "^4.2.2",
+    "three": "^0.187.0",
+    "threejs-webworker-3mf-loader": "https://github.com/manyfold3d/threejs-webworker-3mf-loader.git#commit=d65e59e7e3955912efcd96576382ee736a62a36f",
+    "tom-select": "^2.7.0"
+  },
+  "version": "0.1.0",
+  "devDependencies": {
+    "@types/bootstrap": "^5.2.11",
+    "@types/i18n-js": "^4.0.1",
+    "@types/jquery": "^4.0.1",
+    "@types/lodash": "^4.17.28",
+    "@types/node": "~24.13",
+    "@types/three": "^0.187.0",
+    "@types/webpack-env": "^1.18.8",
+    "@types/webxr": "^0.5.24",
+    "eslint": "^9.0.0",
+    "husky": "^9.1.7",
+    "neostandard": "^0.13.0",
+    "postcss": "^8.5.35",
+    "postcss-flexbugs-fixes": "^5.0.2",
+    "postcss-import": "^17.0.1",
+    "postcss-preset-env": "^11.6.3",
+    "rollup": "^4.70.2",
+    "sass-embedded": "^1.109.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vite-plugin-rails": "^0.6.0",
+    "vite-plugin-ruby": "^5.2.6",
+    "vite-plugin-wasm": "^3.6.0"
+  },
+  "packageManager": "yarn@4.19.0",
+  "browserslist": [
+    "defaults"
+  ],
+  "volta": {
+    "node": "24.24.0"
+  },
+  "resolutions": {
+    "node-gyp@npm:latest": "npm:13.2.0",
+    "minimatch@npm:^11.0.1": "npm:11.0.10",
+    "semver@npm:^7.3.5": "npm:7.8.6",
+    "semver@npm:^7.5.4": "npm:7.8.6",
+    "semver@npm:^7.6.3": "npm:7.8.6",
+    "semver@npm:^7.7.3": "npm:7.8.6"
+  }
+}

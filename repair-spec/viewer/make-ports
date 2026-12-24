@@ -1,0 +1,24 @@
+set -euo pipefail
+# VTK uses native WebAssembly exceptions. All static libraries and test binaries must match.
+export SOURCE_DATE_EPOCH=1798070400 TZ=UTC LC_ALL=C
+mkdir -p /tmp/run && cd /tmp/run
+prefix=/tmp/run/ports
+run(){
+ local name=$1
+ shift
+ echo "Compiling $name" >&2
+ emcmake cmake -S "src/$name" -B "build/$name" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-fwasm-exceptions -DCMAKE_CXX_FLAGS=-fwasm-exceptions -DCMAKE_C_FLAGS_RELEASE='-O2 -DNDEBUG' -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="$prefix" -DCMAKE_PREFIX_PATH="$prefix" -DCMAKE_FIND_ROOT_PATH="$prefix;$EMSDK/upstream/emscripten/cache/sysroot" -DCMAKE_INSTALL_LIBDIR=lib "$@" >"$name.config" 2>&1 || { tail -24 "$name.config" >&2;exit 1; }
+ cmake --build "build/$name" --parallel 3 --target install >"$name.out" 2>&1 || { tail -20 "$name.out" >&2;exit 1; }
+}
+mkdir -p src
+for component in zlib expat tiff png-source;do cp -R "/src/$component" "src/$component";done
+mv src/expat src/expat-tree
+mv src/expat-tree/expat src/expat
+run zlib -DZLIB_BUILD_STATIC=ON -DZLIB_BUILD_SHARED=OFF -DZLIB_BUILD_TESTING=OFF
+run expat -DEXPAT_BUILD_TESTS=OFF -DEXPAT_BUILD_EXAMPLES=OFF -DEXPAT_BUILD_TOOLS=OFF -DEXPAT_BUILD_DOCS=OFF -DEXPAT_SHARED_LIBS=OFF -DEXPAT_WITH_GETRANDOM=OFF -DEXPAT_WITH_SYS_GETRANDOM=OFF -DEXPAT_WITH_GETENTROPY=ON
+run png-source -DPNG_STATIC=ON -DPNG_SHARED=OFF -DPNG_TESTS=OFF -DPNG_TOOLS=OFF -DZLIB_LIBRARY="$prefix/lib/libz.a" -DZLIB_INCLUDE_DIR="$prefix/include"
+run tiff -Dtiff-static=ON -Dtiff-tools=OFF -Dtiff-contrib=OFF -Dtiff-docs=OFF -Dtiff-tests=OFF -Dtiff-install=ON -Dcxx=OFF -DZLIB_LIBRARY="$prefix/lib/libz.a" -DZLIB_INCLUDE_DIR="$prefix/include"
+sha256sum ports/lib/*.a >&2
+emcc -fwasm-exceptions -O2 -Iports/include /src/check.c ports/lib/{libpng16,libtiff,libexpat,libz}.a -sENVIRONMENT=node -sEXIT_RUNTIME -o check.js
+node check.js >&2
+tar -cf - ports check.js check.wasm

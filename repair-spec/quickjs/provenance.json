@@ -1,0 +1,78 @@
+{
+  "quick-current": {
+    "src": {
+      "sha": "6a06cf206edd4cd8c2913021d98f8b1e2e25ec41823643e9bb68149ba183ebea",
+      "n": 1182352
+    },
+    "release": {
+      "sha": "234057c4079458cba9862d4bbb6f8a059ac2e4a194947673da0ad38ca16a37fd",
+      "n": 11
+    },
+    "ref": {
+      "sha": "36fe3ed6c118e41d361e4db055009a97083ba8c79b925052b0be10be69aa3d2f",
+      "n": 1173
+    }
+  },
+  "qjs-next": {
+    "em32": {
+      "sha": "cf3f2aa0d27ab3be9c1599682c2815de6ad8e9498daeca6eecd2434850b6c4b1",
+      "n": 3531751
+    },
+    "core": {
+      "sha": "07877c8b9e6d6384ae498344fab1080603212f85904ab32e81be22682036b02d",
+      "n": 1560
+    },
+    "ct": {
+      "sha": "2ea4461a54e87217adf3f2b327c130d8f6b034e334f9e7d87c0580d0406a206e",
+      "n": 174141
+    },
+    "quickjs-singlefile-cjs-release-sync": {
+      "sha": "0a8ce18b574de92ebe1002db5bc0348fa68eb7b676baa762be196353e07516c0",
+      "n": 2162
+    },
+    "quickjs-singlefile-cjs-release-sync-tgz": {
+      "sha": "1b667ae07e78b252a6440e15f273551231bbc66d74c7773fa74d268d34eb32d6",
+      "n": 851903
+    },
+    "quickjs-ffi-types": {
+      "sha": "1a949929a614efe9ae030662b2e94cfe3639c25345950ca14327304671d5c21e",
+      "n": 1458
+    },
+    "quickjs-ffi-types-tgz": {
+      "sha": "d7bf18745d8fb2144587fcfd15982a1a87347f6675538615623c3267c51965b1",
+      "n": 10005
+    }
+  },
+  "manifold-tars": {
+    "3.5.1": {
+      "sha": "8b6d9f5c8b47283f26efd8d0052c4673e1bd95ba48b9f68e848781a32b987add",
+      "n": 720290
+    }
+  },
+  "kiri-rel": {
+    "license": {
+      "sha": "192fd42ad203e43b1b870ae7e2c2fe2b2a7842ac93c530d61d54099408727c9b",
+      "n": 1075
+    },
+    "src": {
+      "sha": "bc4a8837aed0de0ac5b2bf0c1aefa7b89368fc5b3449e5f2d63f179820af5a36",
+      "n": 57111067
+    },
+    "pkg": {
+      "sha": "1ed113e7b69c6be693fe0e91363a55e3533ec31f7b9468eccd51a4d86fd935c7",
+      "n": 7480
+    }
+  },
+  "netcdf": {
+    "netcdf": {
+      "sha": "33c27231c478c3b35da7c7758fbdd02da1fe407abcb16ddfe195f69d164f930d",
+      "n": 25714348
+    }
+  },
+  "backport": {
+    "commit": "42526037cfc0b2a94a875c0de0f4bbeaf597a542",
+    "patch": "0e2fe33e33bb244f7410a3de3eadf804b81055ebe8dd356ff9aa29d5c9ec17a8",
+    "after": "49d4023a9d7a46b64dffe24012d45cee839eaea18e73645f7398c4ae98409bce",
+    "before": "e34b531ff9af4f50f26238fd69229fb89f07a3c725b4b5f2ab69f23141689eff"
+  }
+}

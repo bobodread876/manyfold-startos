@@ -1,0 +1,8 @@
+set -eu
+p=libvtkIOHDF-9.5.so.1
+links=$(readelf -d /usr/lib/$p | awk -F '[][]' '/NEEDED/{print $2}'|grep -E '^libvtk'|sed 's/^/-l:/')
+for src in vtkHDFReader vtkHDFWriter vtkHDFReaderImplementation vtkHDFWriterImplementation vtkHDFUtilities;do
+ g++ -std=c++17 -O2 -DNDEBUG -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -fstack-protector-strong -D_FORTIFY_SOURCE=2 -DvtkIOHDF_EXPORTS -I/opt/next/include -I/usr/include/vtk-9.5 -I. -c $src.cxx -o $src.o
+done
+g++ -Wl,-z,now,-z,relro,-z,defs -Wl,-soname,$p -Wl,--as-needed -shared -o /opt/next/lib/$p *.o -L/opt/next/lib -lhdf5 $links
+readelf -d /opt/next/lib/$p|grep libhdf5.so.320

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Only prepare the two ephemeral directories as root. Keep all app and plugin code unprivileged.
+set -eu
+test "$PUID:$PGID" = 1000:1000
+cd /usr/src/app
+if [ "$(id -u)" = 0 ]; then
+    for dir in tmp log; do
+        test -d "$dir" && test ! -L "$dir" || exit 1
+        chown "$PUID:$PGID" "$dir"
+    done
+    exec s6-setuidgid "$PUID:$PGID" /bin/sh bin/docker-entrypoint.sh "$@"
+fi
+test "$(id -u):$(id -g)" = "$PUID:$PGID"
+umask 027
+test "$PLUGINS_PATH" = /config/plugins
+test ! -L "$PLUGINS_PATH"
+mkdir -p "$PLUGINS_PATH"
+if test -f tmp/pids/server.pid; then rm tmp/pids/server.pid; fi
+echo 'Preparing the library as the service user'
+bundle exec rails db:prepare:with_data
+bundle exec rake tmp:cache:clear
+export RAILS_PORT="$PORT" RAILS_LOG_TO_STDOUT=true
+exec "$@"

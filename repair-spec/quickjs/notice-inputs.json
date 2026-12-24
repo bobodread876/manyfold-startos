@@ -1,0 +1,29 @@
+{
+  "@fortawesome/fontawesome-free": {
+    "proof": "exact JS and CSS",
+    "tarHash": "794284b4ac7f3e30825bbeea1a073f542c45dff83f8146625f600f1015c9d52b",
+    "version": "6.7.2"
+  },
+  "Clipper-AUTHORS.txt": "7ad8864e8649b6e8fcaa91d128a09ab64670f17f55de1497dc723dffa4014209",
+  "Clipper-Boost-LICENSE.txt": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+  "Font-Awesome-LICENSE.txt": "9b914eae88817d63b576eab5aafde7068c7a1abae125d7cdfb034f1da43a9afc",
+  "JSZip-LICENSE.txt": "566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4",
+  "clipper-lib": {
+    "proof": "Verified replacement bytes in every listed script. See replacements.json.",
+    "tarHash": "634d7d7627939bbe63405f8876c43ba4009b1fec7ef8de153b0bed28e42466ec",
+    "version": "6.4.2"
+  },
+  "jszip": {
+    "proof": "Verified replacement bytes in every listed script. See replacements.json.",
+    "tarHash": "4ee15dcb3f5433b736a41d091bcad37facee4a4aa96f9e21194789da886ac226",
+    "version": "3.10.2"
+  },
+  "webfonts/fa-brands-400.ttf": "808443ae6c8204395add8543da8a90a60b9376fb0f87ed8e8ea37d109596d805",
+  "webfonts/fa-brands-400.woff2": "d7236a19bf23cbb2027280e8f51dc99d6c45976a2ed60de73382b034b18a2b68",
+  "webfonts/fa-regular-400.ttf": "54cf6086f7bb21f9d072ad494a19b4681fa516dd0a14cee52da01d3651a913a3",
+  "webfonts/fa-regular-400.woff2": "e3456d1283b9d75337a773dfd147bf908fd02c01b4bf48576d8603a69b13cbe5",
+  "webfonts/fa-solid-900.ttf": "d2f0593540b0e33ba6de255a54f272d466e31144806956bea8cfdbf7edffc9bd",
+  "webfonts/fa-solid-900.woff2": "aa75998623a391e61c6901794ace832e3ecdd288b56d608f21bea0411acc0b8e",
+  "webfonts/fa-v4compatibility.ttf": "30f6abf6baa425825828793d6dfad1fb63765d0e5abaa7af6feafb9bfcece5a0",
+  "webfonts/fa-v4compatibility.woff2": "0ce9033c69dc714f5f45ef9bf17d55e4c46bcdfad6799a4e92b38e7781bf86bd"
+}

@@ -1,0 +1,23 @@
+#!/bin/bash
+# Runs in a fresh, offline emsdk container only. Use the command in README.md.
+set -euo pipefail
+export TZ=UTC LC_ALL=C SOURCE_DATE_EPOCH=1797465600
+test ! -d /tmp/run && test ! -d /depends
+cd /kit
+sha256sum -c SHA256SUMS
+cat objects.part00 objects.part01 objects.part02 | tar -xz -C /
+cd /tmp/run/f3d-build/webassembly
+mkdir -p ../bin
+python3 - <<'PY'
+import json,subprocess,pathlib,shutil
+args=json.load(open('/kit/command.json'))
+assert args[0]=='/emsdk/upstream/emscripten/em++'
+for f in pathlib.Path('/replacement').glob('libTK*.a'):
+    dest=pathlib.Path('/depends/lib')/f.name
+    assert f.is_file() and not f.is_symlink() and dest.is_file() and str(dest) in args
+    shutil.copyfile(f,dest)
+    print('Replaced',dest.name)
+subprocess.run(args,check=True)
+PY
+sha256sum ../bin/f3d.{wasm,js}
+if test -d /result; then cp ../bin/f3d.{wasm,js,d.ts} /result/;fi

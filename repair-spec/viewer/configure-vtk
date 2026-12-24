@@ -1,0 +1,55 @@
+set -euo pipefail
+# VTK uses native WebAssembly exceptions. All static libraries and test binaries must match.
+export TZ=UTC LC_ALL=C SOURCE_DATE_EPOCH=1798070400
+mkdir -p /tmp/run/vtk-src && cd /tmp/run
+tar -xzf /inputs/vtk.tar.gz --strip-components=1 -C vtk-src
+tar -xf /inputs/ports.tar ports
+p=/tmp/run/ports
+modules='CommonCore CommonDataModel CommonExecutionModel CommonSystem FiltersGeneral FiltersGeometry IOCityGML IOExodus IOHDF IOImage IOImport IONetCDF IOPLY IOParallel IOXML ImagingCore ImagingHybrid InteractionStyle InteractionWidgets RenderingAnnotation RenderingCore RenderingGridAxes RenderingOpenGL2 RenderingVolumeOpenGL2 TestingCore'
+args=()
+for group in Imaging MPI Qt Rendering StandAlone Views Web;do args+=("-DVTK_GROUP_ENABLE_$group=DONT_WANT");done
+for mod in $modules; do args+=("-DVTK_MODULE_ENABLE_VTK_$mod=YES");done
+for dep in zlib png expat tiff hdf5;do args+=("-DVTK_MODULE_USE_EXTERNAL_VTK_$dep=ON");done
+echo "find_package(ZLIB REQUIRED)" > /tmp/run/select-zlib.cmake
+# HDF5 2.3 exports PROVIDES_PARALLEL. This VTK release still asks for IS_PARALLEL.
+# Confirm the selected library is serial in both the package and the feature header.
+grep -Eq '_PROVIDES_PARALLEL +OFF[)]' "$p/lib/cmake/hdf5/hdf5-config.cmake"
+grep -Fq '/* #undef H5_HAVE_PARALLEL */' "$p/include/H5pubconf.h"
+emcmake cmake -DHDF5_IS_PARALLEL:BOOL=OFF -DCMAKE_PROJECT_VTK_INCLUDE=/tmp/run/select-zlib.cmake -S vtk-src -B vtk-build -DCMAKE_INSTALL_PREFIX=/depends -DCMAKE_PREFIX_PATH="$p" -DCMAKE_FIND_ROOT_PATH="$p;$EMSDK/upstream/emscripten/cache/sysroot" -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DVTK_BUILD_TESTING=OFF -DVTK_ENABLE_LOGGING=OFF -DVTK_ENABLE_REMOTE_MODULES=OFF -DVTK_ENABLE_WRAPPING=OFF -DVTK_SMP_IMPLEMENTATION_TYPE=Sequential -DVTK_VERSIONED_INSTALL=OFF "${args[@]}" -DZLIB_INCLUDE_DIR="$p/include" -DZLIB_LIBRARY="$p/lib/libz.a" -DPNG_PNG_INCLUDE_DIR="$p/include" -DPNG_LIBRARY="$p/lib/libpng16.a" -DHDF5_USE_STATIC_LIBRARIES=ON -DEXPAT_INCLUDE_DIR="$p/include" -DEXPAT_LIBRARY="$p/lib/libexpat.a" -DTIFF_INCLUDE_DIR="$p/include"
+for dep in zlib png expat tiff hdf5;do
+ grep "^VTK_MODULE_USE_EXTERNAL_VTK_$dep:BOOL=ON" vtk-build/CMakeCache.txt
+done
+for dep in png expat tiff zlib hdf5;do
+ grep -E 'define VTK_MODULE_USE_EXTERNAL_vtk.* 1' "vtk-build/ThirdParty/$dep/vtk_$dep.h"
+done
+if grep -REl --include=build.make "ThirdParty/(png/vtkpng|expat/vtkexpat|tiff/vtktiff|hdf5/vtkhdf5|zlib/vtkzlib)/.+\.c\.o:" vtk-build/ThirdParty;then echo "Unexpected internal sources";exit 1;fi
+echo 'PASS VTK configured with external static WebAssembly ports'
+# Record the selected vendor trees for review. These are planned targets, not proof of linkage.
+find vtk-build/ThirdParty -name build.make | cut -d/ -f3 | sort -u | paste -sd , -
+# Verify the generated VTK public headers against the real ports and run their example again.
+sed -e 's/<png.h>/<vtk_png.h>/' -e 's/<expat.h>/<vtk_expat.h>/' -e 's/<zlib.h>/<vtk_zlib.h>/' -e 's/<tiffio.h>/<vtk_tiff.h>/' /inputs/check.c >verify.c
+emcc -fwasm-exceptions -O2 -Ivtk-build/ThirdParty/png -Ivtk-build/ThirdParty/expat -Ivtk-build/ThirdParty/tiff -Ivtk-build/ThirdParty/zlib -Iports/include verify.c ports/lib/{libpng16,libtiff,libexpat,libz}.a -sENVIRONMENT=node -sEXIT_RUNTIME -o verify.js
+node verify.js
+# Verify the serial HDF5 stack and read a compressed dataset after closing the file.
+sed 's/<hdf5.h>/<vtk_hdf5.h>/' /inputs/probe.c >vtk-h5.c
+emcc -fwasm-exceptions -O2 -Ivtk-build/ThirdParty/hdf5 -Iports/include vtk-h5.c ports/lib/{libhdf5_hl,libhdf5,libz}.a -sENVIRONMENT=node -sALLOW_MEMORY_GROWTH -sEXIT_RUNTIME -o vh5.js
+node vh5.js
+
+# Exercise the VTK imported CMake targets, with no manual library paths.
+cat >>vtk-src/CMakeLists.txt <<'CMAKE'
+
+add_executable(atoll-hdf5 ../vtk-h5.c)
+target_link_libraries(atoll-hdf5 PRIVATE VTK::hdf5)
+add_executable(atoll-raster ../verify.c)
+target_link_libraries(atoll-raster PRIVATE VTK::tiff VTK::png VTK::zlib VTK::expat)
+foreach(probe IN ITEMS atoll-hdf5 atoll-raster)
+  set_target_properties(${probe} PROPERTIES SUFFIX ".js" RUNTIME_OUTPUT_DIRECTORY "/tmp/run/linked")
+  target_link_options(${probe} PRIVATE -sENVIRONMENT=node -sALLOW_MEMORY_GROWTH -sEXIT_RUNTIME)
+  target_compile_options(${probe} PRIVATE -UNDEBUG)
+endforeach()
+CMAKE
+cmake -S vtk-src -B vtk-build > /tmp/cmake.out || { tail -8 /tmp/cmake.out; exit 1; }
+cmake --build vtk-build --target atoll-hdf5 atoll-raster -j2
+node linked/atoll-hdf5.js
+node linked/atoll-raster.js
+echo "PASS imported VTK targets"

@@ -1,0 +1,9 @@
+set -e
+export SOURCE_DATE_EPOCH=1797465600
+emcmake cmake "-DCHROMIUM_EXECUTABLE=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" -S f3d -B f3d-build -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_FIND_ROOT_PATH="/depends;/tmp/run/ports;$EMSDK/upstream/emscripten/cache/sysroot" -DCMAKE_PREFIX_PATH="/depends;/tmp/run/ports" \
+ -DCMAKE_C_FLAGS=-fwasm-exceptions -DCMAKE_CXX_FLAGS=-fwasm-exceptions -DCMAKE_CXX_FLAGS_RELEASE="-Oz -DNDEBUG" -DCMAKE_C_FLAGS_RELEASE="-Oz -DNDEBUG" \
+ -DZLIB_INCLUDE_DIR=/tmp/run/ports/include -DZLIB_LIBRARY=/tmp/run/ports/lib/libz.a -DHDF5_USE_STATIC_LIBRARIES=ON -DHDF5_IS_PARALLEL:BOOL=OFF -DCMAKE_PROJECT_F3D_INCLUDE=/tmp/run/select-zlib.cmake \
+ -DF3D_MODULE_UI=OFF -DF3D_MODULE_WEBP=ON -DF3D_PLUGIN_BUILD_ASSIMP=ON -DF3D_PLUGIN_BUILD_DRACO=ON -DF3D_PLUGIN_BUILD_HDF=ON -DF3D_PLUGIN_BUILD_OCCT=ON -DF3D_PLUGIN_BUILD_PDAL=OFF -DF3D_PLUGIN_BUILD_WEBIFC=ON -DF3D_STRICT_BUILD=ON
+cmake --build f3d-build --target f3djs --parallel 4
+sha256sum f3d-build/bin/f3d.*

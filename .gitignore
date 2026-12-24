@@ -6,3 +6,5 @@ node_modules/
 docker-images
 javascript
 ncc-cache
+# The release builder supplies reviewed inputs from the offline cache.
+/repair/

@@ -1,0 +1,27 @@
+set -euo pipefail
+# VTK uses native WebAssembly exceptions. All static libraries and test binaries must match.
+export TZ=UTC LC_ALL=C SOURCE_DATE_EPOCH=1798070400
+mkdir -p /tmp/run/vtk-src && cd /tmp/run
+tar -xzf /inputs/vtk.tar.gz --strip-components=1 -C vtk-src
+tar -xf /inputs/ports.tar ports
+p=/tmp/run/ports
+modules='CommonCore CommonDataModel CommonExecutionModel CommonSystem FiltersGeneral FiltersGeometry IOCityGML IOExodus IOHDF IOImage IOImport IONetCDF IOPLY IOParallel IOXML ImagingCore ImagingHybrid InteractionStyle InteractionWidgets RenderingAnnotation RenderingCore RenderingGridAxes RenderingOpenGL2 RenderingVolumeOpenGL2 TestingCore'
+args=()
+for group in Imaging MPI Qt Rendering StandAlone Views Web;do args+=("-DVTK_GROUP_ENABLE_$group=DONT_WANT");done
+for mod in $modules; do args+=("-DVTK_MODULE_ENABLE_VTK_$mod=YES");done
+for dep in zlib png expat tiff hdf5;do args+=("-DVTK_MODULE_USE_EXTERNAL_VTK_$dep=ON");done
+echo "find_package(ZLIB REQUIRED)" > /tmp/run/select-zlib.cmake
+# HDF5 2.3 exports PROVIDES_PARALLEL. This VTK release still asks for IS_PARALLEL.
+# Confirm the selected library is serial in both the package and the feature header.
+grep -Eq '_PROVIDES_PARALLEL +OFF[)]' "$p/lib/cmake/hdf5/hdf5-config.cmake"
+grep -Fq '/* #undef H5_HAVE_PARALLEL */' "$p/include/H5pubconf.h"
+emcmake cmake -DHDF5_IS_PARALLEL:BOOL=OFF -DCMAKE_PROJECT_VTK_INCLUDE=/tmp/run/select-zlib.cmake -S vtk-src -B vtk-build -DCMAKE_INSTALL_PREFIX=/depends -DCMAKE_C_FLAGS_RELEASE="-Oz -DNDEBUG" -DCMAKE_CXX_FLAGS_RELEASE="-Oz -DNDEBUG" -DCMAKE_PREFIX_PATH="$p" -DCMAKE_FIND_ROOT_PATH="$p;$EMSDK/upstream/emscripten/cache/sysroot" -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DVTK_BUILD_TESTING=OFF -DVTK_ENABLE_LOGGING=OFF -DVTK_ENABLE_REMOTE_MODULES=OFF -DVTK_ENABLE_WRAPPING=OFF -DVTK_SMP_IMPLEMENTATION_TYPE=Sequential -DVTK_VERSIONED_INSTALL=OFF "${args[@]}" -DZLIB_INCLUDE_DIR="$p/include" -DZLIB_LIBRARY="$p/lib/libz.a" -DPNG_PNG_INCLUDE_DIR="$p/include" -DPNG_LIBRARY="$p/lib/libpng16.a" -DHDF5_USE_STATIC_LIBRARIES=ON -DEXPAT_INCLUDE_DIR="$p/include" -DEXPAT_LIBRARY="$p/lib/libexpat.a" -DTIFF_INCLUDE_DIR="$p/include"
+for dep in zlib png expat tiff hdf5;do
+ grep "^VTK_MODULE_USE_EXTERNAL_VTK_$dep:BOOL=ON" vtk-build/CMakeCache.txt
+done
+for dep in png expat tiff zlib hdf5;do
+ grep -E 'define VTK_MODULE_USE_EXTERNAL_vtk.* 1' "vtk-build/ThirdParty/$dep/vtk_$dep.h"
+done
+if grep -REl --include=build.make "ThirdParty/(png/vtkpng|expat/vtkexpat|tiff/vtktiff|hdf5/vtkhdf5|zlib/vtkzlib)/.+\.c\.o:" vtk-build/ThirdParty;then echo "Unexpected internal sources";exit 1;fi
+echo 'PASS VTK configured with external static WebAssembly ports'
+cmake --build vtk-build --parallel 6 --target install

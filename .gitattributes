@@ -1,0 +1,6 @@
+repair-spec/built/*.zip binary
+repair-spec/relink/*.tar.gz binary
+repair-spec/relink/objects.part* binary
+runtime/*.part* binary
+runtime/rhino/* binary
+runtime/NOTICES.txt -diff

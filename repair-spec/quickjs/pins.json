@@ -1,0 +1,17 @@
+{
+  "kiri.js": {
+    "original": "ff37272be8d9218902ad8b91ff61a126f986c0864c4a1145b56951d731ad74de",
+    "moduleTable": "bf41345dcbe4ac99f4978f7299d73cf4365e319a72bdd51de98c4cf8987b4c0a",
+    "replacement": "e8d8ce71d15bae8bea35722a512b293d172e9d0be31c56a8a3ec7cd276bf5b11"
+  },
+  "run/engine.js": {
+    "original": "6d194571fb4fdd827fd581652a9ce7b0eadd4f9dcf6510392e28ae8b41e83689",
+    "moduleTable": "cee2204cad4f886802dff7307676c31707348cffe1802ba456b3aab793b01d62",
+    "replacement": "06269ad2996ccff3ea798477c96d304c3497d987d33c3464783f63ae6d0ed7b9"
+  },
+  "run/worker.js": {
+    "original": "b18d7911232056c3a2dc59ee92f2dd34221eb19abdebdc0dad62fb489c6f4860",
+    "moduleTable": "edd498754dec7e79893d396cd95e1586fdcb4adeb748410b3c389ff2f0746d74",
+    "replacement": "59b67df9e858793e9e3388e50d4adc9505edbab357c673aa07beb3a86743432f"
+  }
+}

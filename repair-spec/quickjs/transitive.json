@@ -1,0 +1,78 @@
+{
+  "lie/lib/browser.js": {
+    "sha": "a43822e1ab8cc81b34b4d957f4b01e95698e3db87513a60ee51d90622ada3e76",
+    "match": true
+  },
+  "immediate/lib/browser.js": {
+    "sha": "d6d746c52d5dd9618a924273aab4677c094b81ef155052e7f52ac6ff439067c8",
+    "match": true
+  },
+  "setimmediate/setImmediate.js": {
+    "sha": "c7afef865772f1bf2105e685a543a649bc0fa8cd33ef6b82d6f9a6ef5cd4517d",
+    "match": true
+  },
+  "pako/index.js": {
+    "sha": "752f9fb5e8329d9442db5b886ab70e4c866742aa0301953c6fa520edbc95c333",
+    "match": true
+  },
+  "pako/lib/deflate.js": {
+    "sha": "ea5693f40faa6405d600a7d7614fb5afa9bb848929f2e219e79634428f9c48a7",
+    "match": true
+  },
+  "pako/lib/inflate.js": {
+    "sha": "0a79894b0796b3c48df32a6ae5aa4ba2a9c5392e5e3c94c381dff708d23bb852",
+    "match": true
+  },
+  "pako/lib/utils/common.js": {
+    "sha": "a85bd29568a06e05817a59c5f433af9e606cbae0e031cb899a180c8e36bb17ec",
+    "match": true
+  },
+  "pako/lib/utils/strings.js": {
+    "sha": "b9ad52c7733ab7bc3dd1293b6b26f5f7e10fd279b4c2b798775ec566954bac93",
+    "match": true
+  },
+  "pako/lib/zlib/adler32.js": {
+    "sha": "7aca003b662a50cd3632caeac5dc8dd763c08457b2e9f8ec0ce5fa658d4bc90c",
+    "match": true
+  },
+  "pako/lib/zlib/constants.js": {
+    "sha": "a949486596789abd81e6ab549ef4c093c8665c2bebe0e75a389622763206fb8c",
+    "match": true
+  },
+  "pako/lib/zlib/crc32.js": {
+    "sha": "bf72e770ac95843b4e958312db9520f53ffb5baa205f0af20d66d85fc5a87c8a",
+    "match": true
+  },
+  "pako/lib/zlib/deflate.js": {
+    "sha": "6c63e99a3e722419cf2d718e6856b3e8aa03d6facc6ec5eb014fdb662f9490a2",
+    "match": true
+  },
+  "pako/lib/zlib/gzheader.js": {
+    "sha": "ba0a10286dbb6b4925328f8c39b64c84f498c71b17463d1f0adb8c5c4ebb0c51",
+    "match": true
+  },
+  "pako/lib/zlib/inffast.js": {
+    "sha": "18a632ff02a544388e8c6bd8119756b5f39e74e379a0da8601dc47a4cbf0b143",
+    "match": true
+  },
+  "pako/lib/zlib/inflate.js": {
+    "sha": "af418740c6bc9d7bbb597c1e3bded827f8526205a8d09ebeb0413db495ca6261",
+    "match": true
+  },
+  "pako/lib/zlib/inftrees.js": {
+    "sha": "2dba6f5f16697df8a8d8ffe44977df93d973eda152b980a266c7cfbaea1499c9",
+    "match": true
+  },
+  "pako/lib/zlib/messages.js": {
+    "sha": "8a1b6b718dda23834d7cc5d17cf3e79a79fea7e48012228f45bb67c350f7c222",
+    "match": true
+  },
+  "pako/lib/zlib/trees.js": {
+    "sha": "a4604375dbb10c49921e20532ab1d190174d0251effac46cc311814490a1d08a",
+    "match": true
+  },
+  "pako/lib/zlib/zstream.js": {
+    "sha": "f10aa735df1f99ea548cce31dfde92c1e920fb1d2df6d2aef0e05dbb555492d2",
+    "match": true
+  }
+}

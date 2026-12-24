@@ -1,0 +1,14 @@
+{
+  "ldraw": {
+    "sha256": "3194de02ce93768780dd1cbe86e268b682791d0eac6066d78401492755c33d42",
+    "url": "https://codeload.github.com/gkjohnson/ldraw-parts-library/tar.gz/1f24cac1821b9a86a5a84cd3a40291aad24679b3"
+  },
+  "opennurbs": {
+    "sha256": "aaeed181a6489b19da8d318b917f6e2f1da80030ecac2b5b74ac172407576d30",
+    "url": "https://codeload.github.com/mcneel/opennurbs/tar.gz/6c91d229ab561fe21c92ffdd97934c77ff945e0a"
+  },
+  "rhino3dm": {
+    "sha256": "a65c3922f06dd857c6ef6886b9ee70312d1a08ce98f7388ec03f06fd2bf8db22",
+    "url": "https://codeload.github.com/mcneel/rhino3dm/tar.gz/refs/tags/8.17.0"
+  }
+}

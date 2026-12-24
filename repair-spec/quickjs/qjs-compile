@@ -1,0 +1,16 @@
+set -eu -o pipefail
+cd /tmp/run/qfix7b
+mkdir -p out
+q=vendor/quickjs/quickjs.c
+test "$(grep -c '^    js_atomics_free_waiters(rt);$' "$q")" = 1
+sed -i -e '/^static void js_atomics_free_waiters(JSRuntime \*rt);$/i #ifdef CONFIG_ATOMICS' -e '/^static void js_atomics_free_waiters(JSRuntime \*rt);$/a #endif' -e '/^    js_atomics_free_waiters(rt);$/i #ifdef CONFIG_ATOMICS' -e '/^    js_atomics_free_waiters(rt);$/a #endif' "$q"
+emcc --version |head -1
+emcc -include limits.h -Oz -flto -D_GNU_SOURCE -DCONFIG_STACK_CHECK -DCONFIG_VERSION='"2026-06-04"' \
+ -sMODULARIZE=1 -sIMPORTED_MEMORY=1 -sEXPORT_NAME=QuickJSRaw -sINVOKE_RUN=0 \
+ -sALLOW_MEMORY_GROWTH=1 -sALLOW_TABLE_GROWTH=1 -sSTACK_SIZE=5MB -sSUPPORT_ERRNO=0 \
+ --no-entry -sAUTO_JS_LIBRARIES=0 -lccall.js -sAUTO_NATIVE_LIBRARIES=0 \
+ -sALLOW_UNIMPLEMENTED_SYSCALLS=0 -sNODEJS_CATCH_EXIT=0 -sEXPORTED_RUNTIME_METHODS=@exportedRuntimeMethods.json \
+ -sFILESYSTEM=0 --pre-js templates/pre-extension.js --pre-js templates/pre-wasmMemory.js \
+ -sSINGLE_FILE=1 -sSINGLE_FILE_BINARY_ENCODE=0 -sENVIRONMENT=web,worker -sEXPORTED_FUNCTIONS=@symbols.json \
+ -o out/emscripten-module.cjs c/interface.c vendor/quickjs/{quickjs,dtoa,libregexp,libunicode,cutils,quickjs-libc}.c
+wc -c out/emscripten-module.cjs

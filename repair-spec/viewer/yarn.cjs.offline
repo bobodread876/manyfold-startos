@@ -1,0 +1,11 @@
+module.exports = {name:'local-cache',factory:require=>{
+ const fs=require('fs')
+ const index=JSON.parse(fs.readFileSync('/verified/inputs/index.json','utf8'))
+ return {default:{hooks:{wrapNetworkRequest:async(_,request)=>async()=>{
+   const url=new URL(request.target)
+   const key=decodeURIComponent(url.pathname)
+   const file=index[key]
+   if (request.method!=='GET'||url.origin!=='https://registry.npmjs.org'||typeof file!=='string'||!(/^[0-9a-f]{64}$/.test(file))) throw Error('Outside pinned offline inputs '+url.pathname)
+   return {statusCode:200,headers:{},body:fs.readFileSync('/verified/inputs/'+file)}
+ }}}}
+}}

@@ -1,0 +1,22 @@
+--- a/app/frontend/entrypoints/offscreen_renderer.ts
++++ b/app/frontend/entrypoints/offscreen_renderer.ts
+@@ -119,16 +119,13 @@
+       // Set up DRACO loader for GLTF
+       if (loader instanceof GLTFLoader) {
+         const dracoLoader = new DRACOLoader()
+-        dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/')
+         loader.setDRACOLoader(dracoLoader)
+-      } else if (loader instanceof DRACOLoader) {
+-        loader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/')
+       } else if (loader instanceof LDrawLoader) {
+         loader.setConditionalLineMaterial(LDrawConditionalLineMaterial)
+-        loader.setPartsLibraryPath('https://raw.githubusercontent.com/gkjohnson/ldraw-parts-library/master/complete/ldraw/')
+-        await loader.preloadMaterials('https://raw.githubusercontent.com/gkjohnson/ldraw-parts-library/master/complete/ldraw/LDConfig.ldr')
++        loader.setPartsLibraryPath('/manyfold-local-0155-r1/ldraw/')
++        await loader.preloadMaterials('/manyfold-local-0155-r1/ldraw/LDConfig.ldr')
+       } else if (loader instanceof Rhino3dmLoader) {
+-        loader.setLibraryPath('https://cdn.jsdelivr.net/npm/rhino3dm@8.17.0/')
++        loader.setLibraryPath('/manyfold-local-0155-r1/rhino/')
+       }
+       // Load
+       loader.load(

@@ -1,0 +1,30 @@
+{
+  "expat": {
+    "sha256": "4b85df712560046e50a272887c0d558ad0c58528dd49fd40cae3630993d4e813",
+    "source": "https://codeload.github.com/libexpat/libexpat/tar.gz/refs/tags/R_2_11_0"
+  },
+  "f3d-src": {
+    "sha256": "336dd26581a0a9b0bf9e6e9c900e3f103cf6df58971cfd5bbaf6fa93cd285560",
+    "source": "https://codeload.github.com/f3d-app/f3d/tar.gz/refs/tags/v4.0.1"
+  },
+  "hdf5": {
+    "sha256": "2bd001544e1983aded240594d362ea774973ed75573f50ebb664574e31c61c08",
+    "source": "https://codeload.github.com/HDFGroup/hdf5/tar.gz/refs/tags/2.3.1"
+  },
+  "png-source": {
+    "sha256": "2540302a1844ad2b2b501977abecfa850f265f97b78f065a712ab4074a89f5b5",
+    "source": "https://codeload.github.com/pnggroup/libpng/tar.gz/refs/tags/v1.6.59"
+  },
+  "tiff": {
+    "sha256": "672bd7d10aee4606171afb864f3570b83340f6a33e2c186dc0512f7145ffdf6a",
+    "source": "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz"
+  },
+  "vtk-src": {
+    "sha256": "ac7b4d5301baaa2d755dd50bdafb4a05a539e6097032301c2024034099a2ca67",
+    "source": "https://codeload.github.com/Kitware/VTK/tar.gz/dbb73e9cc80d20821ae63949c5f80e72fa5ea240"
+  },
+  "zlib": {
+    "sha256": "b99a0b86c0ba9360ec7e78c4f1e43b1cbdf1e6936c8fa0f6835c0cd694a495a1",
+    "source": "https://codeload.github.com/madler/zlib/tar.gz/refs/tags/v1.3.2"
+  }
+}

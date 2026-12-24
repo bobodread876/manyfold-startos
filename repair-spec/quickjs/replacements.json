@@ -1,0 +1,29 @@
+{
+  "clip": "0f4afcfbf3ee6b4f47272790f4f1eec91d8efc13bac769cafd13623147e8b893",
+  "zip": "fa62224aa46f5aa78b9449aa8d6d46d914f8a7cce80bc65c635359f7a2f8ffd7",
+  "outputs": {
+    "kiri.js": {
+      "start": "1f3793044488735c41d23f364503781904fd4763a18b53b1f9f880947a55d20a",
+      "clipper": "106dfb36079310fa8ed77c642b2ca69f706e016205457911b5ee10218f225633",
+      "jszip": "8fb7ef5da70fa3fec53e4ffda4bb3a68809425cd1bf2186c42534550ca4c82a9",
+      "final": "f323727b5a489736dfe75fae665deaeb6a5fd0beb1a193f83a4dd320a1c0d96b"
+    },
+    "run/minion.js": {
+      "start": "fa70c21c84497d531b45561b84d67414dda8d95febad120f1539d8c11893b6f0",
+      "clipper": "4224ef155bc2d5c94c83447035aa027bcf064939b5f47b442ae21209e8538800",
+      "final": "b89b2c0b46c103b0282b1939967b8e3a37b84b94e2c3ccd0e729593aa08659a8"
+    },
+    "run/engine.js": {
+      "start": "06269ad2996ccff3ea798477c96d304c3497d987d33c3464783f63ae6d0ed7b9",
+      "clipper": "6c4eb439c90f97359e5a4d21a7a8cba887078a01ea7b417118e1f65d011da49e",
+      "jszip": "d7b78487aa9341561fdde368acbf8eafe652abf38b57f5946f2d13aa8b6dbe76",
+      "final": "c311039f95c20e80fe16a8a321cbc57892a439fb62692b18cb0f6a1fe9aa9633"
+    },
+    "run/worker.js": {
+      "start": "59b67df9e858793e9e3388e50d4adc9505edbab357c673aa07beb3a86743432f",
+      "clipper": "e746bab76591eb6f10fc941178aa0c32fe23021721da8fccf9cce06069bfb561",
+      "jszip": "293eb20755732448c9efb32a18f5287eec3bb35b954d7123209ff50ab2041026",
+      "final": "93141f93fdba505c5b5b9ad7eeb9b8c5f3d01bf3ffaf4c2ad75f75a5b8fe0eb0"
+    }
+  }
+}

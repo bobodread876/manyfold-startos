@@ -1,0 +1,11 @@
+compressionLevel: mixed
+enableGlobalCache: false
+enableScripts: false
+enableNetwork: false
+enableTelemetry: false
+npmMinimalAgeGate: 4320
+nodeLinker: node-modules
+npmRegistryServer: "https://registry.npmjs.org"
+plugins:
+  - path: ./local.cjs
+    spec: ./local.cjs

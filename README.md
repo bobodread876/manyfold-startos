@@ -26,7 +26,7 @@
 
 ## Image and Container Runtime
 
-The package uses the official [Manyfold Solo](https://github.com/manyfold3d/manyfold) image from GHCR, pinned by tag and multi-platform digest for ARM64 and x86_64. The package manifest identifies the source release. The icon comes from the same project.
+The package uses the official [Manyfold Solo](https://github.com/manyfold3d/manyfold) image from GHCR, pinned by tag and multi-platform digest for ARM64 and x86_64. The Dockerfile identifies the Solo release and installs verified dependency updates without network access. See UPDATING.md for staging instructions. The icon comes from the same project.
 
 The temporary `setup` container prepares the database and runs the administrator action with a temporary loopback Redis instance. It opens no web port. The long-running `manyfold` container runs `/opt/startos/start.sh` as PID 1. The script verifies the original administrator, installs a local Redis startup command and hands control to Solo's `/init`. The upstream supervisor starts Rails, two job workers and Redis. Setup prepares permissions as root. The application runs as UID and GID 1000. Puma uses one process and two to five request threads.
 
@@ -103,3 +103,13 @@ actions: [set-password, set-primary-url]
 tasks: [manyfold:set-password]
 health_checks: [manyfold]
 ```
+
+## Source and notices
+
+This revision includes a rebuilt browser viewer and slicer libraries. It uses Open CASCADE Technology under LGPL 2.1 with the Open CASCADE exception. The [source and relinking kit](repair-spec/relink/README.md) includes the library sources, linkable objects and instructions. The application image contains third-party notices in /usr/share/licenses/manyfold. See [UPDATING.md](UPDATING.md) for the package changes and tests.
+
+### Sources and redistribution
+
+Revision 1 builds on [Manyfold Solo 0.155.0](https://github.com/manyfold3d/manyfold/tree/v0.155.0) with the base digest in Dockerfile. This repository contains the StartOS changes, source patches, build instructions and [the WebAssembly relink kit](repair-spec/relink/README.md). See [UPDATING.md](UPDATING.md) for rebuilding. [Additional component notices](runtime/NOTICES.txt) accompany the license documents under /usr/share/licenses/manyfold. The LDraw Parts Library is credited to LDraw.org and the credited authors under CC BY 2.0. The packaged Redis 8.8.0 can be used under AGPLv3. Sources are [Redis 8.8.0](https://github.com/redis/redis/tree/8.8.0) and [Alpine packaging](https://gitlab.alpinelinux.org/alpine/aports/-/tree/61a08af6d93229ce1fa063c666381fca55d59f0c/community/redis).
+
+Model decoder code and official LDraw parts now load from the server. Unofficial parts and texture packs are not included. The integrated FDM slicer supports preview and G-code export. Optional resin and geometry acceleration modules are absent from this Solo build. The API reference provides expandable operations and the raw OpenAPI schema. It no longer runs an interactive JavaScript console.

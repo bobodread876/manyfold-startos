@@ -1,0 +1,14 @@
+set -euo pipefail
+# VTK uses native WebAssembly exceptions. All static libraries and test binaries must match.
+export TZ=UTC LC_ALL=C SOURCE_DATE_EPOCH=1798070400
+mkdir -p /tmp/run/hdf5 && cd /tmp/run
+tar -xzf /inputs/hdf5.tar.gz --strip-components=1 -C hdf5
+tar -xf /inputs/ports.tar ports
+p=/tmp/run/ports
+emcmake cmake -S hdf5 -B h5build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-fwasm-exceptions -DCMAKE_CXX_FLAGS=-fwasm-exceptions -DCMAKE_C_FLAGS_RELEASE='-O2 -DNDEBUG' -DCMAKE_INSTALL_PREFIX="$p" -DCMAKE_PREFIX_PATH="$p" -DCMAKE_FIND_ROOT_PATH="$p;$EMSDK/upstream/emscripten/cache/sysroot" -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=OFF -DBUILD_STATIC_LIBS=ON -DBUILD_TESTING=OFF -DHDF5_BUILD_TOOLS=OFF -DHDF5_BUILD_EXAMPLES=OFF -DHDF5_BUILD_CPP_LIB=OFF -DHDF5_BUILD_FORTRAN=OFF -DHDF5_BUILD_HL_LIB=ON -DHDF5_ENABLE_ZLIB_SUPPORT=ON -DHDF5_ENABLE_SZIP_SUPPORT=OFF -DHDF5_ENABLE_PLUGIN_SUPPORT=OFF -DHDF5_BUILD_UTILS=OFF -DHDF5_ALLOW_EXTERNAL_SUPPORT=NO -DZLIB_LIBRARY="$p/lib/libz.a" -DZLIB_INCLUDE_DIR="$p/include" >&2
+cmake --build h5build --parallel 3 --target install >&2
+ls "$p/lib/" |grep hdf5 >&2
+cp /inputs/probe.c probe.c
+emcc -fwasm-exceptions -O2 -Iports/include probe.c ports/lib/{libhdf5_hl,libhdf5,libz}.a -sENVIRONMENT=node -sALLOW_MEMORY_GROWTH -sEXIT_RUNTIME -o probe.js >&2
+node probe.js >&2
+tar -cf - ports probe.js probe.wasm

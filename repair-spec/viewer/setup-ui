@@ -1,0 +1,17 @@
+set -euo pipefail
+export TZ=UTC LC_ALL=C SOURCE_DATE_EPOCH=1798070400
+mkdir -p app;cd app
+tar xf /verified/src.tgz --strip-components=1
+cmp .yarn/releases/yarn-4.19.0.cjs /verified/yarn.cjs
+cp /verified/{package.json,yarn.lock,.yarnrc.yml,local.cjs} .
+mkdir -p three
+tar xf /verified/three.tgz --strip-components=1 -C three
+node <<'JS'
+const fs=require("fs")
+const a=JSON.parse(fs.readFileSync('package.json'))
+if(!a.dependencies['threejs-webworker-3mf-loader'].endsWith('d65e59e7e3955912efcd96576382ee736a62a36f'))throw Error("pin")
+a.dependencies['threejs-webworker-3mf-loader']='file:./three'
+fs.writeFileSync('package.json',JSON.stringify(a,null,2)+'\n')
+JS
+node /verified/yarn.cjs install --mode=skip-build
+diff -u /verified/yarn.lock yarn.lock |head -55 || true

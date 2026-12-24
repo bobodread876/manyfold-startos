@@ -1,0 +1,20 @@
+set -eu
+a=$1
+cpu=aarch64
+if test "$a" = amd64; then cpu=x86_64;fi
+out="$U/work/output/$cpu"
+mkdir -p "$U/proof"
+mkdir -p "$out"
+dr(){
+  target=$1;shift
+  docker run --platform "linux/$a" --pull=never --rm --read-only --network none --security-opt=no-new-privileges --pids-limit=320 --cap-drop ALL --tmpfs /tmp:exec,nosuid,size=128m --entrypoint /bin/sh "atoll-mf6-$target:$a" -ec "$@"
+}
+dr hdf 'cd /usr/lib; scanelf -qF "%F %S %n" -R /usr/lib /usr/bin /usr/local /usr/src/app' > "$U/proof/elf-$a"
+dr hdf 'ldd /usr/bin/f3d' |awk '{print $1}' > "$U/proof/readers-$a"
+dr hdf 'f3d --list-readers' > "$U/proof/formats-$a"
+dr hdf 'cd /tmp;cp -L /opt/next/lib/libhdf5.so.320.3.1 /opt/next/lib/libhdf5_hl.so.320.0.5 .; strip --strip-unneeded *.so.*;tar cf - *'|tar xf - -C "$out"
+dr alembic 'cd /tmp;cp -L /al-out/usr/lib/libAlembic.so.1.8 libAlembic.so.1.8.11; strip --strip-unneeded libAlembic.so.1.8.11;cat libAlembic.so.1.8.11' > "$out/libAlembic.so.1.8.11"
+dr vtk 'cd /tmp;cp -L /opt/next/lib/libvtkIOHDF-9.5.so.1 .;strip --strip-unneeded libvtkIOHDF-9.5.so.1;cat libvtkIOHDF-9.5.so.1' > "$out/libvtkIOHDF-9.5.so.9.5"
+dr nc 'cd /tmp;cp -L /ncstage2/usr/lib/libnetcdf.so.22 .;strip --strip-unneeded libnetcdf.so.22;cat libnetcdf.so.22' > "$out/libnetcdf.so.22"
+dr nc 'cat /ncstage2/usr/lib/libnetcdf.settings' > "$out/libnetcdf.settings"
+dr nc 'cat /ncstage2/usr/lib/libnetcdf.settings|grep -Ei "netcdf.4|hdf5|hdf4|Dap|zlib|filters|version"'
