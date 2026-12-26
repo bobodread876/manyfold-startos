@@ -52,5 +52,7 @@
   "main/x86_64/libffi-dev-3.8.3-r0": "628aa5a0aa17a7bb9579f11da44c967138ae241d6f99bf620f7d43d4556e450e",
   "main/x86_64/libffi-3.8.3-r0": "b20cb6ad84888133688e3b90e3bf10dcb11d2264e74465bcda9b728f2ffacbe4",
   "main/x86_64/linux-headers-7.0.0-r1": "c4535f3f0dc6fd4d80efa7ff2a7a72a2d3f8dae31e2587c0785cc3243889cdf2",
-  "main/x86_64/pkgconf-2.5.1-r0": "20cc47b76b82e9424a35ecc4fdd7bd904ef49ada1684214910fae31bc0cab737"
+  "main/x86_64/pkgconf-2.5.1-r0": "20cc47b76b82e9424a35ecc4fdd7bd904ef49ada1684214910fae31bc0cab737",
+  "puma": "a12de11fb2f20f8a3ef25a5b1447eabe7142846719eeb9672ee8ec0705b8c3a8",
+  "main/x86_64/openssl-dev-3.5.10-r0": "6f9fcaff7887ca5bb899b3007c2460a0f2dcc9bfd904a9d065a9a740f7ee32dd"
 }

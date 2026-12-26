@@ -6,7 +6,7 @@ apk --no-network add --virtual .fleet-build ./build/*.apk
 cd /usr/src/app
 cp /repair/Gemfile.lock Gemfile.lock
 d="$PWD/vendor/bundle/ruby/3.4.0"
-for old in websocket-driver-0.8.2 websocket-extensions-0.1.5 action_text-trix-2.1.19 omniauth-2.4.2 crass-1.0.8 graphql-2.6.11 bootsnap-1.26.2 rdoc-8.1.0 vite_ruby-3.10.2 rack-proxy-0.8.3; do
+for old in puma-8.1.2 websocket-driver-0.8.2 websocket-extensions-0.1.5 action_text-trix-2.1.19 omniauth-2.4.2 crass-1.0.8 graphql-2.6.11 bootsnap-1.26.2 rdoc-8.1.0 vite_ruby-3.10.2 rack-proxy-0.8.3; do
  test -e "$d/specifications/$old.gemspec"
  rm -rf "$d/gems/$old" "$d/specifications/$old.gemspec" "$d/cache/$old.gem" "$d"/extensions/*/*/"$old"
 done
@@ -25,6 +25,12 @@ rdoc --version
 apk --no-network del .fleet-build
 export BUNDLE_PATH=vendor/bundle BUNDLE_FROZEN=true BUNDLE_WITHOUT=development:test:mysql:postgres
 bundle check
+bundle exec ruby -rpuma -rpuma/const -e '
+  abort unless Gem.loaded_specs.fetch("puma").version.to_s=="8.1.3"
+  abort unless Puma::Const::PUMA_VERSION=="8.1.3" && Puma.ssl?
+  abort unless $LOADED_FEATURES.any? { |f| f.end_with?("/puma/puma_http11.so") }
+  puts "PASS Puma 8.1.3 native HTTP parser and OpenSSL support loaded"
+'
 bundle exec ruby -rffi -rllhttp -e '
   module Probe
     extend FFI::Library

@@ -7,8 +7,8 @@ RUN --network=none cd /usr/src/app && bundle config set --local without developm
 RUN --network=none --mount=type=bind,source=repair,target=/verified,ro \
     set -eu; \
     case "$TARGETARCH" in \
-      arm64) cpu=aarch64; digest=094881a926ad27aa9deb6ada5bfdd00989c5b8c074813f4c55bf5bc1c371b722 ;; \
-      amd64) cpu=x86_64; digest=310ba789a82c7236642c10c924e245298e3729102e4e4962a4d891943db68b5d ;; \
+      arm64) cpu=aarch64; digest=a180b687b6425176950e83e31ca8b10a2c1227268fafba4fbaa3a996d52da184 ;; \
+      amd64) cpu=x86_64; digest=06a3d925bd1a5053548f5f73ff45d1145722a1d8df186f1f760dd01a8e6cb5b9 ;; \
       *) exit 2 ;; \
     esac; \
     test ! -e /repair; \
@@ -63,11 +63,11 @@ RUN --network=none --mount=type=bind,source=repair/browser,target=/browser,ro \
     cp /browser/kiri-notices.txt /usr/share/licenses/manyfold/; \
     chmod 0644 /usr/share/licenses/manyfold/kiri-notices.txt
 
-RUN --network=none --mount=type=bind,source=runtime,target=/runtime,ro set -eu; cd /runtime; echo "f4e8794b198f279a3dae04fac5ec2eaaa80a8928ed8c53aede146f13e9635bb3  hashes" | sha256sum -c -; sha256sum -c hashes; /bin/sh /runtime/trim.sh
+RUN --network=none --mount=type=bind,source=runtime,target=/runtime,ro set -eu; cd /runtime; echo "6261ff7b9fccef5d78b7f6bedf3255986a3c7d1e7a7e0da953b778ce572ffce6  hashes" | sha256sum -c -; sha256sum -c hashes; /bin/sh /runtime/trim.sh
 
 RUN --network=none set -eu; cd /usr/src/app/vendor/bundle/ruby/3.4.0/extensions; \
     cpu=$(apk --print-arch); \
-    for ext in bootsnap-1.27.1 nokogiri-1.19.8 sqlite3-2.10.2 websocket-driver-0.9.2; do \
+    for ext in bootsnap-1.27.1 nokogiri-1.19.8 puma-8.1.3 sqlite3-2.10.2 websocket-driver-0.9.2; do \
         test -d "$cpu-linux-musl/3.4.0/$ext"; \
         rm -f "$cpu-linux-musl/3.4.0/$ext/gem_make.out" "$cpu-linux-musl/3.4.0/$ext/mkmf.log"; \
     done; \

@@ -55,7 +55,7 @@ template = "#{ui}/lib/rswag/ui/index.erb"
 abort unless File.file?(template) && !File.symlink?(template)
 File.write(template, html)
 puts "Generated 36 script-free API operations"
-source = '<a href="https://github.com/bobodread876/manyfold-startos/tree/v0.155.0_1" rel="noreferrer">StartOS package source</a>'
+source = '<a href="https://github.com/bobodread876/manyfold-startos/tree/v0.155.0_2" rel="noreferrer">StartOS package source</a>'
 footer = "app/views/application/_footer.html.erb"
 original = File.read(footer)
 anchor = '<li class="mb-2"><%= t ".open_source_html" %></li>'

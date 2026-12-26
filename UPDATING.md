@@ -8,7 +8,7 @@ Read the Solo image tag and digest from the root Dockerfile. Compare the tag wit
 
 Remove the leading `v` for the container tag. Inspect the published Solo image index. Confirm it has both linux/amd64 and linux/arm64. In the Dockerfile, replace the tag and index digest together using `ghcr.io/manyfold3d/manyfold-solo:TAG@sha256:DIGEST`. Keep the Solo variant. The upstream application source is at `https://github.com/manyfold3d/manyfold/tree/vTAG`.
 
-## Rebuild revision 1
+## Rebuild revision 2
 
 Use the StartOS packaging workspace, pinned CLI and project lock. Run npm ci, make arm and make x86 in a clean checkout. The SDK calls repair-spec/materialize.py before building. It verifies generated assets by archive and per-file SHA-256 and stages only the exact locked Alpine and RubyGems archives over HTTPS. For an offline build, pre-stage these archives by lowercase SHA-256 and run the following first.
 
@@ -20,6 +20,8 @@ python3 -IB repair-spec/materialize.py --check
 A complete verified repair directory is reusable. A mismatched, linked, incomplete or unexpected file fails the build. Installation on StartOS requires no access to these sources. When updating, check upstream first and remove each local repair once its replacement has been verified.
 
 ### Ruby and SQLite
+
+Rebuild Puma 8.1.3 with the matching Alpine openssl-dev 3.5.10-r0 headers. Confirm the pinned gem checksum in both lockfiles, retain the BSD notice and verify the native HTTP parser and OpenSSL support after removing build dependencies.
 
 The image is Solo. Keep the development, test, MySQL and PostgreSQL groups out of the installed bundle. Do not remove platform locks just to hide alternatives from scanners. Rebuild the JSON, Psych, SQLite, Nokogiri, ffi and llhttp native extensions against the installed Ruby ABI. Verify the Ruby defaults, RDoc, WebSocket masking, HTTP parser, FFI function call, WAL and FTS5 checks in each installer. The SQLite source includes the two FTS5 backports in sqlite-fts5.patch. llhttp 9.5.0 replaces the vendored C implementation while retaining the Ruby binding. The ffi extension links to the system libffi 3.8.3.
 
