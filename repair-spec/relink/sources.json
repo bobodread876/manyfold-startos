@@ -72,8 +72,8 @@
     "sha256": "1b65bb6598f7af0cc4283f89798688065fd916549e49e5f6679c944a36b26e43"
   },
   "upstream": {
-    "root": "manyfold-0.155.0",
-    "sha256": "ad4cdbfce6943f4df5506789b68cf061d9da942a4ff307e74a8699f8c437f898"
+    "root": "manyfold-0.156.0",
+    "sha256": "29e68122108caa6cb5fac8b1cb27a7759b4561cec3d9841780cf517eb10ee6d6"
   },
   "vtk-src": {
     "root": "VTK-dbb73e9cc80d20821ae63949c5f80e72fa5ea240",

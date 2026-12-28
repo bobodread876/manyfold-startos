@@ -215,11 +215,11 @@
     "sha256": "36262102bd53e991450aaec4ae8e897e1d03a6bb4b55325be7c70324b8cd835e",
     "source": "https://registry.npmjs.org/timers-browserify/-/timers-browserify-1.4.2.tgz"
   },
-  "trix/2.1.20": {
-    "integrity": "sha512-0eMlrJeXyyTYODf1ObkJDr0Rk1SXKDbjvGWos8SGblKylUhuQy5j3hF8is01tBBkAag5lHtMai2juwqL4DdaIQ==",
+  "trix/2.1.21": {
+    "integrity": "sha512-o6HlcQh1xZJ/LRg5+afPvNbIleWhLA50XB+VpnD9IaBLHLABeA4880IUezxe4YZF47Vw52eWDS/fLP0MAMZ1ZA==",
     "license": "MIT",
-    "sha256": "1a05dc36a6dbedc2d5633d875d947c65b691609ee3034c0ac146546642b3086d",
-    "source": "https://registry.npmjs.org/trix/-/trix-2.1.20.tgz"
+    "sha256": "21dfd79ef37e7cae6b9dd1f7e2a1ed31258d0866056e2787c550d6f52d198e1b",
+    "source": "https://registry.npmjs.org/trix/-/trix-2.1.21.tgz"
   },
   "util-deprecate/1.0.2": {
     "integrity": "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==",

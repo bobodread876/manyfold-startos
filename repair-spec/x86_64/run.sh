@@ -26,10 +26,10 @@ apk --no-network del .fleet-build
 export BUNDLE_PATH=vendor/bundle BUNDLE_FROZEN=true BUNDLE_WITHOUT=development:test:mysql:postgres
 bundle check
 bundle exec ruby -rpuma -rpuma/const -e '
-  abort unless Gem.loaded_specs.fetch("puma").version.to_s=="8.1.3"
-  abort unless Puma::Const::PUMA_VERSION=="8.1.3" && Puma.ssl?
+  abort unless Gem.loaded_specs.fetch("puma").version.to_s=="8.1.5"
+  abort unless Puma::Const::PUMA_VERSION=="8.1.5" && Puma.ssl?
   abort unless $LOADED_FEATURES.any? { |f| f.end_with?("/puma/puma_http11.so") }
-  puts "PASS Puma 8.1.3 native HTTP parser and OpenSSL support loaded"
+  puts "PASS Puma 8.1.5 native HTTP parser and OpenSSL support loaded"
 '
 bundle exec ruby -rffi -rllhttp -e '
   module Probe
@@ -51,7 +51,7 @@ bundle exec ruby -rffi -rllhttp -e '
   puts "PASS system ffi, LLHttp response and error"
 '
 bundle exec ruby -rwebsocket/driver -rgraphql -rcrass -romniauth -rbootsnap -e '
-  abort unless Gem.loaded_specs.fetch("websocket-driver").version.to_s=="0.9.2" && Gem.loaded_specs.fetch("websocket-extensions").version.to_s=="0.2.0"
+  abort unless Gem.loaded_specs.fetch("websocket-driver").version.to_s=="0.9.2" && Gem.loaded_specs.fetch("websocket-extensions").version.to_s=="0.3.0"
   abort unless $LOADED_FEATURES.grep(/websocket_mask[.]so/).any?
   text="test message"
   key="abcd"

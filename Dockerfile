@@ -1,4 +1,4 @@
-FROM ghcr.io/manyfold3d/manyfold-solo:0.155.0@sha256:5632a72ba7a65f9fb4ea33f040a32fbaaccf8ccf5e294d9088f084afc8a84139
+FROM ghcr.io/manyfold3d/manyfold-solo:0.156.0@sha256:0d655e0b73fb830daf1f0a6491cdd59021ae6416972b4a1094c6661edc960a28
 
 # Bind the reviewed files for this CPU. Verify their manifest before running the installer.
 ARG TARGETARCH
@@ -7,8 +7,8 @@ RUN --network=none cd /usr/src/app && bundle config set --local without developm
 RUN --network=none --mount=type=bind,source=repair,target=/verified,ro \
     set -eu; \
     case "$TARGETARCH" in \
-      arm64) cpu=aarch64; digest=a180b687b6425176950e83e31ca8b10a2c1227268fafba4fbaa3a996d52da184 ;; \
-      amd64) cpu=x86_64; digest=06a3d925bd1a5053548f5f73ff45d1145722a1d8df186f1f760dd01a8e6cb5b9 ;; \
+      arm64) cpu=aarch64; digest=b55bffb22ce8be48eca614bc0cb9bd0202456b985bb2b55dfc955ad7f7980ca6 ;; \
+      amd64) cpu=x86_64; digest=97f5066265f75aaf55710d6d35f745d08460823621ab8e3b4d76e26c9174164e ;; \
       *) exit 2 ;; \
     esac; \
     test ! -e /repair; \
@@ -21,7 +21,7 @@ RUN --network=none --mount=type=bind,source=repair,target=/verified,ro \
 # Verified viewer assets include regenerated Vite manifests and compressed variants.
 RUN --network=none --mount=type=bind,source=repair/browser,target=/browser,ro \
     set -eu; cd /browser; \
-    echo "e557b58be78aa84b3c36dc3ae08bac8232688b458cb6788e12d9964df53a2e59  SHA256SUMS" | sha256sum -c -; \
+    echo "0ab956a5c1c5c10870e185c576b154a26719d51bf0c894f25dffdd9c3449a8ee  SHA256SUMS" | sha256sum -c -; \
     echo "153bf97030a5e88164440545196ef879679a29e5e9dfa4bc7478585c1ce7dc58  STARTOS-WRAPPER.txt" | sha256sum -c -; \
     cd /browser/vite; test -z "$(find . -type l)"; \
     test "$(find . -type f | wc -l)" -eq "$(wc -l </browser/SHA256SUMS)"; \
@@ -63,11 +63,11 @@ RUN --network=none --mount=type=bind,source=repair/browser,target=/browser,ro \
     cp /browser/kiri-notices.txt /usr/share/licenses/manyfold/; \
     chmod 0644 /usr/share/licenses/manyfold/kiri-notices.txt
 
-RUN --network=none --mount=type=bind,source=runtime,target=/runtime,ro set -eu; cd /runtime; echo "6261ff7b9fccef5d78b7f6bedf3255986a3c7d1e7a7e0da953b778ce572ffce6  hashes" | sha256sum -c -; sha256sum -c hashes; /bin/sh /runtime/trim.sh
+RUN --network=none --mount=type=bind,source=runtime,target=/runtime,ro set -eu; cd /runtime; echo "8fc195989c574928d9db4c3e13a4a7f1a24f33468521acd4cf4b55572bf7813c  hashes" | sha256sum -c -; sha256sum -c hashes; /bin/sh /runtime/trim.sh
 
 RUN --network=none set -eu; cd /usr/src/app/vendor/bundle/ruby/3.4.0/extensions; \
     cpu=$(apk --print-arch); \
-    for ext in bootsnap-1.27.1 nokogiri-1.19.8 puma-8.1.3 sqlite3-2.10.2 websocket-driver-0.9.2; do \
+    for ext in bootsnap-1.27.1 nokogiri-1.19.8 puma-8.1.5 sqlite3-2.10.2 websocket-driver-0.9.2; do \
         test -d "$cpu-linux-musl/3.4.0/$ext"; \
         rm -f "$cpu-linux-musl/3.4.0/$ext/gem_make.out" "$cpu-linux-musl/3.4.0/$ext/mkmf.log"; \
     done; \

@@ -8,13 +8,13 @@ for name in \
   concurrent-ruby-1.3.8/lib/concurrent-ruby/concurrent/concurrent_ruby.jar \
   mini_portile2-2.8.9/test/assets/test-download-archive.tar.gz \
   i18n-js-4.2.4/lib/i18n-js/lint.js \
-  graphql-2.6.16/lib/graphql/dashboard/statics/bootstrap-5.3.3.min.js; do
+  graphql-2.6.17/lib/graphql/dashboard/statics/bootstrap-5.3.3.min.js; do
   test -f "$d/gems/$name" && test ! -L "$d/gems/$name" || exit 1
   rm "$d/gems/$name"
 done
 test -f .yarn/releases/yarn-4.19.0.cjs
 rm .yarn/releases/yarn-4.19.0.cjs
-test "$(find "$d/cache" -name '*.gem' -type f | wc -l)" -eq 237
+test "$(find "$d/cache" -name '*.gem' -type f | wc -l)" -eq 238
 find "$d/cache" -type f -name '*.gem' -exec rm '{}' +
 find /usr/local/lib/ruby/gems/3.4.0 -type f -name '*.o' -exec rm '{}' +
 ruby /runtime/docs.rb
